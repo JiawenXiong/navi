@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反忽悠清醒指南 · 防套路科普手册</title>
+<meta name="description" content="一份写给普通人的防忽悠科普手册：拆穿营销与诈骗的话术陷阱、逻辑陷阱、思维陷阱与七大经典骗局剧本。">
+<style>
+:root{
+  --bg:#f4f4f2;
+  --card:#ffffff;
+  --ink:#191b1e;
+  --muted:#565a60;
+  --line:#dcdad4;
+  --red:#b3261e;
+  --red-deep:#8c1d17;
+  --red-bg:#fbeeea;
+  --green:#186a49;
+  --green-bg:#e9f3ee;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --r-card:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:600}
+a{color:inherit}
+::selection{background:var(--red-bg)}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.brand{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.brand b{color:var(--red)}
+.nav{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--red);background:var(--red-bg)}
+
+/* 移动端菜单 */
+.menu-btn{display:none}
+@media(max-width:860px){
+  .brand{font-size:16px}
+  .menu-btn{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;min-height:42px}
+  .menu-btn:active{transform:scale(.97)}
+  .bars{width:18px;height:14px;position:relative;display:inline-block}
+  .bars i{position:absolute;left:0;right:0;height:2px;background:var(--ink);border-radius:2px;transition:all .2s ease}
+  .bars i:nth-child(1){top:0}
+  .bars i:nth-child(2){top:6px}
+  .bars i:nth-child(3){top:12px}
+  .menu-btn[aria-expanded="true"] .bars i:nth-child(1){top:6px;transform:rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] .bars i:nth-child(3){top:6px;transform:rotate(-45deg)}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 16px 32px rgba(0,0,0,.09);flex-direction:column;padding:10px 14px;gap:4px}
+  .nav.open{display:flex}
+  .nav a{font-size:15px;padding:12px 16px;border-radius:10px;color:var(--ink)}
+  .nav a.on{background:var(--red-bg)}
+}
+
+/* 首屏 */
+.hero{padding:72px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px}.hero{padding:48px 0 28px}}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.22;letter-spacing:.01em;max-width:15em}
+.hero h1 em{font-style:normal;color:var(--red);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:9px;text-decoration-color:var(--red-bg)}
+.hero p.lead{margin:18px 0 26px;font-size:17px;color:var(--muted);max-width:34em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;border-radius:999px;padding:12px 26px;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-main{background:var(--red);color:#fff}
+.btn-main:hover{background:var(--red-deep)}
+.btn-ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.stamp-box{display:flex;flex-direction:column;align-items:center;gap:14px}
+.stamp{width:168px;height:168px;border:5px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;transform:rotate(-8deg);color:var(--red)}
+.stamp::before{content:"";position:absolute;inset:7px;border:1.5px solid var(--red);border-radius:50%;opacity:.7}
+.stamp span{font-family:var(--serif);font-size:52px;font-weight:700;letter-spacing:.12em;text-indent:.12em}
+.stamp small{position:absolute;bottom:26px;font-family:var(--sans);font-size:11px;letter-spacing:.35em;text-indent:.35em;opacity:.85}
+.hotline{font-size:13.5px;color:var(--muted);text-align:center}
+.hotline b{color:var(--red);font-size:15px}
+
+/* 话术跑马灯 */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);overflow:hidden;padding:13px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 46s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:var(--serif);font-size:15px;color:var(--muted);white-space:nowrap;padding:0 26px;position:relative}
+.marquee-track span::after{content:"✕";color:var(--red);margin-left:26px;font-size:12px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 通用段落 */
+section{padding:64px 0}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:.02em}
+.sec-head h2 i{font-style:normal;color:var(--red)}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:42em}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:3px 12px;margin-bottom:14px}
+
+/* 原理 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 34px}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,1fr)}}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;text-align:center}
+.flow b{display:block;font-family:var(--serif);font-size:17px}
+.flow small{color:var(--muted);font-size:13px}
+.flow div:nth-child(4){border-color:var(--red);background:var(--red-bg)}
+.flow div:nth-child(4) b{color:var(--red)}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.principles{grid-template-columns:repeat(2,1fr)}}
+.principles div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px}
+.principles b{font-family:var(--serif);font-size:16px}
+.principles span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
+
+/* 展馆 */
+.exhibits{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:860px){.exhibits{grid-template-columns:1fr}}
+details.exhibit{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+details.exhibit summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:baseline}
+details.exhibit summary::-webkit-details-marker{display:none}
+details.exhibit summary:hover{background:#fafaf8}
+details.exhibit[open] summary{border-bottom:1px dashed var(--line)}
+.ex-no{font-family:var(--serif);font-size:13px;color:var(--muted);min-width:44px}
+.ex-tag{font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.ex-tag.logic{border-color:var(--red);color:var(--red)}
+.ex-mid{flex:1;min-width:0}
+.ex-mid b{font-family:var(--serif);font-size:17px;display:block}
+.ex-quote{font-size:13.5px;color:var(--muted);margin-top:3px}
+.ex-body{padding:16px 20px 18px;font-size:14.5px}
+.ex-body p{margin:6px 0}
+.ex-body .k{color:var(--muted)}
+.ex-counter{margin-top:12px;background:var(--green-bg);border-radius:10px;padding:10px 14px;color:var(--green);font-size:14px}
+.ex-counter b{font-weight:700}
+
+/* 翻译器 */
+table.trans{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r-card);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.trans th{background:var(--ink);color:#fff;font-weight:600;text-align:left;padding:13px 18px;font-size:14.5px;letter-spacing:.05em}
+.trans td{padding:13px 18px;font-size:14.5px;border-top:1px solid var(--line);vertical-align:top}
+.trans tr:nth-child(even) td{background:#fafaf8}
+.trans td:first-child{font-family:var(--serif);font-weight:600;white-space:nowrap}
+.trans td:nth-child(2){color:var(--red)}
+.trans td:last-child{color:var(--green);font-weight:500}
+@media(max-width:700px){
+  .trans thead{display:none}
+  .trans tr{display:block;border-top:1px solid var(--line);padding:8px 0}
+  .trans td{display:block;border:none;padding:4px 16px}
+  .trans td:first-child{white-space:normal}
+  .trans td:nth-child(2)::before{content:"真实意思：";color:var(--muted);font-weight:400}
+  .trans td:last-child::before{content:"你该做：";color:var(--muted);font-weight:400}
+}
+
+/* 剧本 */
+.script{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:24px;margin-bottom:18px}
+.script h3{font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.script h3 .s-no{font-size:13px;color:#fff;background:var(--ink);border-radius:6px;padding:2px 9px;font-family:var(--sans);font-weight:500}
+.script .s-sub{color:var(--muted);font-size:14px;margin:4px 0 16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.step{border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+.step b{font-size:14.5px;display:block}
+.step small{font-size:13px;color:var(--muted);display:block;margin-top:2px;line-height:1.55}
+.step .n{position:absolute;top:-9px;left:12px;background:var(--bg);padding:0 6px;font-size:11.5px;color:var(--muted)}
+.step.kill{border-color:var(--red);background:var(--red-bg)}
+.step.kill b{color:var(--red)}
+.step.kill .n{color:var(--red)}
+.counter{margin-top:14px;background:var(--green-bg);border-radius:10px;padding:12px 16px;font-size:14.5px;color:var(--green)}
+.counter b{font-weight:700}
+
+/* 巴纳姆实验 */
+.barnum{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-card);padding:30px;max-width:720px;margin:0 auto;text-align:center}
+.barnum h3{font-size:22px}
+.barnum .hint{color:var(--muted);font-size:14px;margin:8px 0 20px}
+.barnum .result{background:var(--bg);border:1px dashed var(--muted);border-radius:10px;padding:18px 20px;font-family:var(--serif);font-size:16px;line-height:2;text-align:left;margin-top:18px}
+.barnum .truth{background:var(--green-bg);border-radius:10px;padding:16px 20px;text-align:left;font-size:14.5px;color:var(--green);margin-top:14px}
+.barnum .truth b{display:block;margin-bottom:4px}
+.barnum .row{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+[hidden]{display:none !important}
+
+/* 自测 */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:10px 26px 26px}
+.q{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:none}
+.q p{font-size:15px;flex:1}
+.q .ops{display:flex;gap:8px}
+.op{font-size:14px;font-weight:600;border:1.5px solid var(--muted);color:var(--muted);background:transparent;border-radius:999px;padding:6px 18px;cursor:pointer;transition:all .15s ease}
+.op:hover{border-color:var(--ink);color:var(--ink)}
+.op.yes.on{background:var(--red);border-color:var(--red);color:#fff}
+.op.no.on{background:var(--green);border-color:var(--green);color:#fff}
+.score-box{margin-top:18px;border-top:2px solid var(--ink);padding-top:18px;text-align:center}
+.score-box .big{font-family:var(--serif);font-size:20px}
+.score-box .tier{font-size:15px;margin-top:6px}
+.score-box .tier.green{color:var(--green)}
+.score-box .tier.mid{color:var(--ink)}
+.score-box .tier.red{color:var(--red)}
+.score-box .advice{color:var(--muted);font-size:14px;max-width:40em;margin:8px auto 0}
+
+/* 十戒 */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.rule{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px;align-items:flex-start}
+.rule .no{font-family:var(--serif);font-size:26px;color:var(--red);min-width:34px;line-height:1.2}
+.rule b{font-family:var(--serif);font-size:16.5px;display:block}
+.rule span{font-size:13.5px;color:var(--muted)}
+
+/* 结尾 */
+.endnote{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;margin-top:8px}
+.endnote h3{font-size:19px;margin-bottom:12px}
+.endnote li{list-style:none;padding:7px 0;font-family:var(--serif);font-size:16.5px;border-top:1px solid var(--line)}
+.endnote li:first-of-type{border-top:none}
+.endnote li i{font-style:normal;color:var(--red);font-weight:700;margin-right:10px}
+.phones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.phones span{background:var(--red-bg);color:var(--red);border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:600}
+footer{padding:40px 0 60px}
+footer p{font-size:13px;color:var(--muted);max-width:52em}
+
+/* 渐显 */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .marquee-track{animation:none}
+}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:12px;top:12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">反忽悠<b>清醒</b>指南</div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>目录
+    </button>
+    <nav class="nav" id="nav">
+      <a href="#why">原理</a>
+      <a href="#exhibits">套路展馆</a>
+      <a href="#translator">话术翻译器</a>
+      <a href="#scripts">骗局剧本</a>
+      <a href="#barnum">小实验</a>
+      <a href="#test">自测</a>
+      <a href="#rules">十戒</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 首屏 -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>所有骗局，都怕你<em>慢下来</em>想一想。</h1>
+      <p class="lead">这是一份写给普通人的防忽悠手册：拆穿话术、看懂剧本、护住钱包。看完它，你会比大多数骗子更懂他们的套路。</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="#exhibits">进入套路展馆</a>
+        <a class="btn btn-ghost" href="#test">先测测自己</a>
+      </div>
+    </div>
+    <div class="stamp-box">
+      <div class="stamp" aria-hidden="true"><span>清醒</span><small>反忽悠认证</small></div>
+      <p class="hotline">被骗先别慌，立刻拨打反诈专线<br><b>96110</b> ｜ 报警 <b>110</b></p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-label="常见骗局话术示例">
+  <div class="marquee-track" id="mq">
+    <span>「活动仅限今天」</span><span>「最后三个名额」</span><span>「大师掐指一算：你命里缺水」</span><span>「稳赚不赔，月化百分之三十」</span><span>「内部渠道，只告诉你一个人」</span><span>「扫码免费领鸡蛋」</span><span>「叔叔，我就当您是亲哥」</span><span>「再拖下去就是大病」</span><span>「国家暗中扶持的项目」</span><span>「资金清查，转入安全账户」</span><span>「免费皮肤检测」</span><span>「心诚则灵」</span>
+  </div>
+</div>
+
+<!-- 原理 -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="tag">原 理</p>
+      <h2>欺骗不挑智商，挑<i>情绪</i>和<i>时机</i>。</h2>
+      <p>几乎每个骗局都在走同一条流水线：先唤起一种强情绪，让你的大脑切换到「省电模式」，再替你准备好一条不需要思考的捷径。钱包，就在第四步。</p>
+    </div>
+    <div class="flow reveal">
+      <div><b>唤起情绪</b><small>恐惧、贪婪、孤独、焦虑</small></div>
+      <div><b>接管大脑</b><small>情绪状态下分析力骤降</small></div>
+      <div><b>递上捷径</b><small>「别想了，信我就对了」</small></div>
+      <div><b>完成收割</b><small>掏钱、拉人、追加投入</small></div>
+    </div>
+    <div class="principles reveal">
+      <div><b>互惠</b><span>免费鸡蛋、免费体检：先给你小恩小惠，再收你的「回报」</span></div>
+      <div><b>承诺一致</b><span>先让你办体验卡、举手表态，再层层加码</span></div>
+      <div><b>社会认同</b><span>雇托儿抢购、安排「病友」现身说法、群里晒假收益</span></div>
+      <div><b>喜好</b><span>认干亲、嘘寒问暖、网恋养猪：你容易答应喜欢的人</span></div>
+      <div><b>权威</b><span>伪教授、白大褂、伪造红头文件：头衔替代证据</span></div>
+      <div><b>稀缺</b><span>仅限今天、最后名额、内部渠道：越难得到越想要</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 套路展馆 -->
+<section id="exhibits">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="tag">套 路 展 馆</p>
+      <h2>十二件展品，<i>每一件</i>都曾掏空过别人的钱包。</h2>
+      <p>点开展品，看它的「潜台词、拆解与应对」。认出它们，你就赢过了大多数骗局。</p>
+    </div>
+    <div class="exhibits reveal">
+
+      <details class="exhibit"><summary><span class="ex-no">展品 01</span><span class="ex-tag">话术</span><span class="ex-mid"><b>制造紧迫与稀缺</b><span class="ex-quote">「活动仅限今天，最后3个名额。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>不给你思考的时间，因为一思考你就会发现漏洞。</p>
+          <p><span class="k">拆解：</span>真实的稀缺很少以「天」为单位反复出现。紧迫感是攻击决策的武器，不是商品属性。</p>
+          <div class="ex-counter"><b>应对：</b>默认再等24小时。真机会等得起，骗局等不起。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 02</span><span class="ex-tag">话术</span><span class="ex-mid"><b>权威包装</b><span class="ex-quote">「这位是XX教授，国际营养学会高级顾问。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>用你不敢质疑的头衔，替代本应存在的证据。</p>
+          <p><span class="k">拆解：</span>头衔可以印、文件可以伪造，「国际协会」可能是境外注册的野鸡机构。</p>
+          <div class="ex-counter"><b>应对：</b>当场搜索「机构名 + 处罚」。查不到的身份，一律按假处理。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 03</span><span class="ex-tag">话术</span><span class="ex-mid"><b>从众现场</b><span class="ex-quote">「隔壁王阿姨吃了三个月，血糖正常了。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>制造「大家都信了」的氛围，让怀疑变成尴尬。</p>
+          <p><span class="k">拆解：</span>台上的见证者是托儿或幸存者；沉默的受害者不会出现在现场。</p>
+          <div class="ex-counter"><b>应对：</b>只要数据：总参与人数、亏损人数、退货率。给不出就是话术。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 04</span><span class="ex-tag">话术</span><span class="ex-mid"><b>免费诱饵</b><span class="ex-quote">「扫码免费领鸡蛋，还有免费体检。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>先用小恩小惠启动「亏欠感」，让你不好意思拒绝推销。</p>
+          <p><span class="k">拆解：</span>几块钱的鸡蛋，换你进场听三小时讲座；「免费检测」一定检出「问题」。</p>
+          <div class="ex-counter"><b>应对：</b>免费的最贵。领完就走，不为面子买单。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 05</span><span class="ex-tag">话术</span><span class="ex-mid"><b>登门槛</b><span class="ex-quote">「先办张29.9元体验卡嘛，不满意随时退。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>让你迈出小台阶，之后很难拒绝更大的台阶。</p>
+          <p><span class="k">拆解：</span>承诺一致性：做过小承诺的人，会维护「我很理性」的形象，继续加码。</p>
+          <div class="ex-counter"><b>应对：</b>体验完当场设红线：只此一份，不再加购。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 06</span><span class="ex-tag">话术</span><span class="ex-mid"><b>恐吓开路</b><span class="ex-quote">「指标很危险，再拖下去就是大病。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>先制造恐惧，再出售解药。恐惧是他们的进货渠道。</p>
+          <p><span class="k">拆解：</span>恐吓来源（检测、算命）与解药来源（产品、法事）往往是同一伙人。</p>
+          <div class="ex-counter"><b>应对：</b>报告拿去三甲医院复核；被「下咒」吓到，报警比去道观管用。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 07</span><span class="ex-tag">话术</span><span class="ex-mid"><b>温情攻势</b><span class="ex-quote">「阿姨，我比您亲闺女来得都勤。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>填补孤独，然后收割信任。</p>
+          <p><span class="k">拆解：</span>陪聊是销售的考核指标；每天准时的嘘寒问暖，可能是养猪的饲料。</p>
+          <div class="ex-counter"><b>应对：</b>真心对你好的人，不会催你掏六位数的钱。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 08</span><span class="ex-tag logic">逻辑</span><span class="ex-mid"><b>不可证伪</b><span class="ex-quote">「灵了是大师法力，不灵是你心不诚。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>无论结果如何，话术都赢。这是玄学，不是学问。</p>
+          <p><span class="k">拆解：</span>一套永远不错、什么都能解释的理论，等于什么都没说。</p>
+          <div class="ex-counter"><b>应对：</b>问死穴问题：「出现什么结果，您承认不灵？」答不出就走。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 09</span><span class="ex-tag logic">逻辑</span><span class="ex-mid"><b>幸存者偏差</b><span class="ex-quote">「我们学员里出了好多百万富翁。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>只展示赢的人，输的人已经沉默退群。</p>
+          <p><span class="k">拆解：</span>二战时专家建议加固的不是弹孔密集处，而是没有弹孔的要害：中弹在那里的飞机根本没飞回来。</p>
+          <div class="ex-counter"><b>应对：</b>问分母：一共多少学员？多少人亏了？算不出比例的成功都是故事。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 10</span><span class="ex-tag logic">逻辑</span><span class="ex-mid"><b>相关不等于因果</b><span class="ex-quote">「吃了我们产品之后，他的指标降了。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>把时间顺序包装成因果关系。</p>
+          <p><span class="k">拆解：</span>病人可能同时在吃药、化疗、自愈，还有安慰剂效应。A在B之前发生，不等于A导致B。</p>
+          <div class="ex-counter"><b>应对：</b>只认对照实验与监管批文。保健食品没有治疗功能，宣称治病直接拉黑。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 11</span><span class="ex-tag">心理</span><span class="ex-mid"><b>巴纳姆效应</b><span class="ex-quote">「你外表坚强，内心其实敏感；渴望认可，又有点固执。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>模糊的句子套在谁身上都像，你却觉得「这说的就是我」。</p>
+          <p><span class="k">拆解：</span>1948年心理学家福勒给全班学生同一份「个性分析」，平均吻合度评分4.3（满分5）。每人拿到的报告一模一样。</p>
+          <div class="ex-counter"><b>应对：</b>把「大师」的话发给朋友看。都像，就是话术，不是神通。</div>
+        </div>
+      </details>
+
+      <details class="exhibit"><summary><span class="ex-no">展品 12</span><span class="ex-tag">心理</span><span class="ex-mid"><b>沉没成本</b><span class="ex-quote">「都投20万了，现在退出前面就白交了。」</span></span></summary>
+        <div class="ex-body">
+          <p><span class="k">潜台词：</span>用你已经亏掉的钱，绑架你接下来的钱。</p>
+          <p><span class="k">拆解：</span>已付出的成本收不回来，理性决策只看「从现在起」的收益与风险。骗局靠「再补一刀就回本」层层加码。</p>
+          <div class="ex-counter"><b>应对：</b>退出永远比「再试一次」便宜。亏损到预设线，强制停手。</div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- 话术翻译器 -->
+<section id="translator">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="tag">话 术 翻 译 器</p>
+      <h2>骗子说的每句话，<i>翻译过来</i>是另一句话。</h2>
+      <p>把常见话术翻译成它的真实意思，再配上正确反应。遇到时对照查表即可。</p>
+    </div>
+    <div class="reveal">
+      <table class="trans">
+        <thead><tr><th>常见话术</th><th>它的真实意思</th><th>你该做的</th></tr></thead>
+        <tbody>
+          <tr><td>「只有今天优惠」</td><td>我怕你想清楚</td><td>明天再看，价格还在再买</td></tr>
+          <tr><td>「专家推荐」</td><td>头衔比证据便宜</td><td>查机构、查批文</td></tr>
+          <tr><td>「大家都在买」</td><td>我需要抢购氛围</td><td>看退货率，不看排队</td></tr>
+          <tr><td>「免费体验、免费检测」</td><td>互惠陷阱启动</td><td>白拿东西拒绝承诺；检测去公立医院</td></tr>
+          <tr><td>「稳赚不赔」</td><td>法律禁止的投资承诺</td><td>年化超6%打问号，超10%准备血本无归</td></tr>
+          <tr><td>「内部渠道、内部消息」</td><td>信息壁垒是伪造的</td><td>正规投资没有「内部」</td></tr>
+          <tr><td>「干细胞抗衰、一次年轻十岁」</td><td>违规宣传话术</td><td>干细胞美容从未获批，直接走人</td></tr>
+          <tr><td>「办卡买十送十」</td><td>锁死你的钱</td><td>写明退卡条款再签，储值大额慎重</td></tr>
+          <tr><td>「转入安全账户」</td><td>公检法没有安全账户</td><td>挂断，拨96110</td></tr>
+          <tr><td>「先交解冻金才能提现」</td><td>收割期开始</td><td>一分不转，立即报警</td></tr>
+          <tr><td>「心诚则灵」</td><td>这句话无法验证</td><td>转身走</td></tr>
+          <tr><td>「我都是为你好」</td><td>情感绑架</td><td>为我好，就让我跟家人商量</td></tr>
+          <tr><td>「国家暗中支持的项目」</td><td>国家项目全部公开可查</td><td>查不到 = 假的</td></tr>
+          <tr><td>「机会只告诉你一个人」</td><td>排他抬举，逼你上桌</td><td>「那就算了」是最好的回答</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 骗局剧本 -->
+<section id="scripts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="tag">骗 局 剧 本</p>
+      <h2>七个剧本，覆盖<i>大多数</i>你听说过的骗局。</h2>
+      <p>红色格子是收割步骤，绿色横条是破局点。识破剧本，比识破每一句话更高效。</p>
+    </div>
+    <div class="reveal">
+
+      <div class="script">
+        <h3><span class="s-no">剧本一</span>保健品会销</h3>
+        <p class="s-sub">温情与恐吓双打，专攻独居老人的养老钱。</p>
+        <div class="steps">
+          <div class="step"><span class="n">第1步</span><b>引流</b><small>免费鸡蛋、免费体检、免费旅游门票</small></div>
+          <div class="step"><span class="n">第2步</span><b>感情铺垫</b><small>上门陪聊、认干亲，先不谈卖货</small></div>
+          <div class="step"><span class="n">第3步</span><b>恐吓检测</b><small>「免费体检」必出异常：再拖就是大病</small></div>
+          <div class="step"><span class="n">第4步</span><b>会销造势</b><small>专家讲座 + 病友见证 + 抢购氛围</small></div>
+          <div class="step kill"><span class="n">第5步</span><b>高价成交</b><small>一个疗程数千上万，掏空养老钱</small></div>
+          <div class="step kill"><span class="n">第6步</span><b>防退出</b><small>「停了会反弹」+ 回购返利继续收割</small></div>
+        </div>
+        <p class="counter"><b>破局点：</b>检测去公立医院；保健食品不得宣称治病；「停了会反弹」本身就是假药话术；子女的陪伴是最便宜的疫苗。</p>
+      </div>
+
+      <div class="script">
+        <h3><span class="s-no">剧本二</span>传销资金盘</h3>
+        <p class="s-sub">以「1040阳光工程」为原型：交69800，承诺出局1040万。</p>
+        <div class="steps">
+          <div class="step"><span class="n">第1步</span><b>亲友邀约</b><small>以「做生意」「旅游考察」骗你跨省</small></div>
+          <div class="step"><span class="n">第2步</span><b>环境造梦</b><small>高档小区、租来的豪车、人人「成功」</small></div>
+          <div class="step"><span class="n">第3步</span><b>课堂洗脑</b><small>「国家暗中扶持」「人际网络学」循环灌输</small></div>
+          <div class="step"><span class="n">第4步</span><b>小利验证</b><small>先让你拿到返利，完成可信度建设</small></div>
+          <div class="step kill"><span class="n">第5步</span><b>巨额入伙</b><small>交申购款，拉3名下线，多为亲友</small></div>
+          <div class="step kill"><span class="n">第6步</span><b>血本无归</b><small>数学注定崩盘，出局承诺无人兑现</small></div>
+        </div>
+        <p class="counter"><b>破局点：</b>「拉人头 + 收入门费 + 层级返利」三特征齐备即传销；每人拉3人，第14层就已超过全国人口，算术自己会说话。</p>
+      </div>
+
+      <div class="script">
+        <h3><span class="s-no">剧本三</span>杀猪盘</h3>
+        <p class="s-sub">爱情是饲料，投资平台是刀。</p>
+        <div class="steps">
+          <div class="step"><span class="n">第1步</span><b>选猪</b><small>社交软件筛单身、离异、有积蓄者</small></div>
+          <div class="step"><span class="n">第2步</span><b>建人设</b><small>盗图的高管、军官；始终不肯视频见面</small></div>
+          <div class="step"><span class="n">第3步</span><b>养猪</b><small>数周到数月的嘘寒问暖、规划未来</small></div>
+          <div class="step"><span class="n">第4步</span><b>试水提现</b><small>小额投入真能提现：提的钱来自后来的你</small></div>
+          <div class="step kill"><span class="n">第5步</span><b>加注收割</b><small>借贷补仓后，提现被「卡」</small></div>
+          <div class="step kill"><span class="n">第6步</span><b>杀猪失联</b><small>再交「解冻费」后拉黑，平台蒸发</small></div>
+        </div>
+        <p class="counter"><b>破局点：</b>从未见面却谈钱 = 骗子；网友推荐的任何投资平台，接近100%是假盘。</p>
+      </div>
+
+      <div class="script">
+        <h3><span class="s-no">剧本四</span>冒充公检法</h3>
+        <p class="s-sub">一通电话，吓你转账到「安全账户」。</p>
+        <div class="steps">
+          <div class="step"><span class="n">第1步</span><b>伪装来电</b><small>冒充社保局、运营商：「你名下卡涉案」</small></div>
+          <div class="step"><span class="n">第2步</span><b>转接办案</b><small>出示伪造通缉令、逮捕证</small></div>
+          <div class="step kill"><span class="n">第3步</span><b>恐吓隔离</b><small>「案情保密，不得告诉家人」，去酒店配合调查</small></div>
+          <div class="step kill"><span class="n">第4步</span><b>资金清查</b><small>转入「安全账户」或开启屏幕共享</small></div>
+          <div class="step kill"><span class="n">第5步</span><b>失联</b><small>钱到账即分散转移</small></div>
+        </div>
+        <p class="counter"><b>破局点：</b>公检法不电话办案、没有安全账户、不要求保密与屏幕共享。「要求保密」本身就是诈骗实锤。挂断后拨110核实。</p>
+      </div>
+
+      <div class="script">
+        <h3><span class="s-no">剧本五</span>刷单返利</h3>
+        <p class="s-sub">小额返利是鱼饵，连单卡单是渔网。</p>
+        <div class="steps">
+          <div class="step"><span class="n">第1步</span><b>小额返利</b><small>刷100返110秒到账，甜头来自骗子口袋</small></div>
+          <div class="step kill"><span class="n">第2步</span><b>连单</b><small>「做完组合单才能一起返」</small></div>
+          <div class="step kill"><span class="n">第3步</span><b>卡单</b><small>「操作超时，充值解冻」</small></div>
+          <div class="step kill"><span class="n">第4步</span><b>深套</b><small>越陷越深，借贷充值</small></div>
+          <div class="step kill"><span class="n">第5步</span><b>失联</b><small>平台消失，客服拉黑</small></div>
+        </div>
+        <p class="counter"><b>破局点：</b>刷单本身违法；所有刷单兼职都是诈骗，无一例外。不做第一单，就没有第N单。</p>
+      </div>
+
+      <div class="script">
+        <h3><span class="s-no">剧本六</span>算命风水</h3>
+        <p class="s-sub">先说你有一劫，再卖你化解：永不翻车的闭环。</p>
+        <div class="steps">
+          <div class="step"><span class="n">第1步</span><b>免费引流</b><small>街头摊、直播连麦、私信「大师」</small></div>
+          <div class="step"><span class="n">第2步</span><b>冷读取信</b><small>模糊话术 + 察言观色「说中过去」</small></div>
+          <div class="step kill"><span class="n">第3步</span><b>恐吓立劫</b><small>「命中有一劫，不化解必破财」</small></div>
+          <div class="step kill"><span class="n">第4步</span><b>付费化解</b><small>请符、改风水、做法事，888到88888</small></div>
+          <div class="step kill"><span class="n">第5步</span><b>复购升级</b><small>「劫分大小，还需补一场法事」</small></div>
+          <div class="step"><span class="n">第6步</span><b>万能闭环</b><small>灵是法力，不灵是心不诚：永不退钱</small></div>
+        </div>
+        <p class="counter"><b>破局点：</b>先吓你、再救你的，是同一个人。追问「什么结果出现，您承认不灵？」答案永远是「没有」，而这正是答案。</p>
+      </div>
+
+      <div class="script">
+        <h3><span class="s-no">剧本七</span>美容护肤与医美</h3>
+        <p class="s-sub">容貌焦虑变现：从免费检测到医美贷款。</p>
+        <div class="steps">
+          <div class="step"><span class="n">第1步</span><b>焦虑种草</b><small>「同龄人都在偷偷变美」「再不抗老就晚了」</small></div>
+          <div class="step"><span class="n">第2步</span><b>免费体验</b><small>免费皮肤检测：一测必出「毛孔堵塞、胶原流失」</small></div>
+          <div class="step kill"><span class="n">第3步</span><b>恐吓检测</b><small>「再不做管理，明年就是两张脸」</small></div>
+          <div class="step kill"><span class="n">第4步</span><b>套路办卡</b><small>年卡、储值卡、「买十送十」，钱先锁死</small></div>
+          <div class="step kill"><span class="n">第5步</span><b>升级加价</b><small>不断推荐更贵项目，余额只能换不能退</small></div>
+          <div class="step kill"><span class="n">第6步</span><b>医美借贷</b><small>「干细胞抗衰」伪科技 + 医美分期贷款</small></div>
+        </div>
+        <p class="counter"><b>破局点：</b>医美是医疗行为，查机构《医疗机构执业许可证》与医生双证；干细胞美容从未获批；「速效美白」屡查出激素与汞；皮肤问题先去公立医院皮肤科；美容院推荐的贷款一律拒绝。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 巴纳姆小实验 -->
+<section id="barnum">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="tag">小 实 验</p>
+      <h2>人人都觉得「准」的分析，<i>才是</i>最大的套路。</h2>
+      <p>体验一次算命先生最常用的冷读术：先领取「专属分析」，再揭开它的真相。</p>
+    </div>
+    <div class="barnum reveal">
+      <h3 class="serif">你的专属人格分析</h3>
+      <p class="hint">据传出自某位「预知大师」，仅限有缘人领取。</p>
+      <div class="row">
+        <button class="btn btn-main" id="bnStart" type="button">领取我的专属分析</button>
+      </div>
+      <div class="result" id="bnOut" hidden>
+        你外表看起来坚强独立，但内心深处时常感到不安；你渴望被认可，有时对自己的决定并不完全自信；你曾为一些选择后悔，但总体上你相信人是可以改变的；你不喜欢被人看透，但此刻，你有点想验证这段话准不准。
+      </div>
+      <div class="row" id="bnRow2" hidden>
+        <button class="btn btn-ghost" id="bnTruth" type="button">揭开真相</button>
+      </div>
+      <div class="truth" id="bnReveal" hidden>
+        <b>真相：</b>1948年，心理学家福勒让全班学生做「个性分析」，每人拿到的是同一份报告，平均吻合度评分却高达4.3（满分5）。这就是「巴纳姆效应」：模糊的话套在谁身上都像。算命、冷读、人格测试引流，用的都是它。以后遇到「说得真准」，先问自己：这句话是不是放到任何人身上都成立？
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 自测 -->
+<section id="test">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="tag">中 招 指 数 自 测</p>
+      <h2>十道题，测测你的<i>防忽悠体质</i>。</h2>
+      <p>凭第一反应作答，别想太久。答完立即出结果。</p>
+    </div>
+    <div class="quiz reveal" id="quiz">
+      <div class="q"><p>1. 我常觉得「这种好事，错过就没机会了」。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="q"><p>2. 我倾向于相信有头衔、穿白大褂、上过电视的人。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="q"><p>3. 身边人都买、都在赚时，我很难不跟着买。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="q"><p>4. 我曾因为「已经投了这么多」而继续追加投入。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="q"><p>5. 我相信有人能看出我未来的运势。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="q"><p>6. 有人对我特别好时，我不好意思拒绝他推销的东西。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="q"><p>7. 我常想「万一是真的呢，试一下也不亏」。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="q"><p>8. 重大决定我习惯自己很快拍板，不与家人商量。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="q"><p>9. 我转发过没核实的「健康知识」或「内部消息」。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="q"><p>10. 我觉得受骗的都是笨人，聪明人不会被骗。</p><div class="ops"><button class="op yes" type="button" data-r="1">是</button><button class="op no" type="button" data-r="0">否</button></div></div>
+      <div class="score-box" id="scoreBox">
+        <p class="big" id="scoreText">尚未作答</p>
+        <p class="tier" id="tierText">回答以上问题后，这里会显示你的防忽悠体质。</p>
+        <p class="advice" id="adviceText"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 十戒 -->
+<section id="rules">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="tag">反 忽 悠 十 戒</p>
+      <h2>记不住理论没关系，<i>照做</i>就够了。</h2>
+    </div>
+    <div class="rules reveal">
+      <div class="rule"><span class="no">壹</span><div><b>慢</b><span>所有「立刻决定」的事，默认再等24小时</span></div></div>
+      <div class="rule"><span class="no">贰</span><div><b>查</b><span>身份、机构、批文，只认官方渠道，不信对方给的链接</span></div></div>
+      <div class="rule"><span class="no">叁</span><div><b>议</b><span>大事必过家人朋友的眼睛，对方阻止商量即是警报</span></div></div>
+      <div class="rule"><span class="no">肆</span><div><b>算</b><span>收益超过常识是风险，不是机会</span></div></div>
+      <div class="rule"><span class="no">伍</span><div><b>拒</b><span>公检法没有安全账户；刷单即诈骗</span></div></div>
+      <div class="rule"><span class="no">陆</span><div><b>疑</b><span>先吓你、再救你的，是同一个人</span></div></div>
+      <div class="rule"><span class="no">柒</span><div><b>断</b><span>亏损到预设线立即止损，绝不为回本加码</span></div></div>
+      <div class="rule"><span class="no">捌</span><div><b>分</b><span>把「必须赚回来」的执念和自己的钱分开</span></div></div>
+      <div class="rule"><span class="no">玖</span><div><b>记</b><span>转账记录、聊天记录都是证据，全部保存</span></div></div>
+      <div class="rule"><span class="no">拾</span><div><b>报</b><span>拨96110，越快越可能止付追回</span></div></div>
+    </div>
+    <div class="endnote reveal">
+      <h3 class="serif">三句话带走</h3>
+      <ul>
+        <li><i>一</i>凡是阻止你思考的，都是话术。</li>
+        <li><i>二</i>凡是查不到的权威，都是道具。</li>
+        <li><i>三</i>凡是催你掏钱的亲情与爱情，都要打折。</li>
+      </ul>
+      <div class="phones">
+        <span>报警 110</span><span>反诈专线 96110</span><span>消费投诉 12315</span><span>政务热线 12345</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>《反忽悠清醒指南》科普页，配套《反忽悠总结报告.md》阅读更完整。本页仅供科普，不构成医疗、投资或法律建议；引用事件以司法机关裁判与权威媒体报道为准。欢迎整页转发给家人：骗局日新月异，清醒永远有效。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* 移动端菜单 */
+  var mbtn=document.getElementById('menuBtn');
+  var mnav=document.getElementById('nav');
+  if(mbtn&&mnav){
+    mbtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=mnav.classList.toggle('open');
+      mbtn.setAttribute('aria-expanded',open?'true':'false');
+    });
+    mnav.addEventListener('click',function(e){
+      if(e.target&&e.target.tagName==='A'){
+        mnav.classList.remove('open');
+        mbtn.setAttribute('aria-expanded','false');
+      }
+    });
+    document.addEventListener('click',function(e){
+      if(mnav.classList.contains('open')&&!mnav.contains(e.target)&&!mbtn.contains(e.target)){
+        mnav.classList.remove('open');
+        mbtn.setAttribute('aria-expanded','false');
+      }
+    });
+    window.addEventListener('resize',function(){
+      if(window.innerWidth>860&&mnav.classList.contains('open')){
+        mnav.classList.remove('open');
+        mbtn.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* 跑马灯：复制一份实现无缝循环 */
+  var mq=document.getElementById('mq');
+  if(mq){mq.innerHTML+=mq.innerHTML;}
+
+  /* 渐显 */
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if(reduced||!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+  }else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  /* 导航高亮 */
+  var links=document.querySelectorAll('#nav a');
+  var secs=document.querySelectorAll('main section[id]');
+  if('IntersectionObserver' in window){
+    var nio=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id)});
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    secs.forEach(function(s){nio.observe(s)});
+  }
+
+  /* 巴纳姆实验 */
+  var b1=document.getElementById('bnStart');
+  var b2=document.getElementById('bnTruth');
+  var out=document.getElementById('bnOut');
+  var row2=document.getElementById('bnRow2');
+  var rev=document.getElementById('bnReveal');
+  if(b1){b1.addEventListener('click',function(){
+    out.hidden=false;row2.hidden=false;b1.textContent='再领一份（还是同一份）';
+    out.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+  });}
+  if(b2){b2.addEventListener('click',function(){rev.hidden=false;b2.disabled=true;b2.textContent='已揭晓';});}
+
+  /* 自测 */
+  var answered=0,score=0;
+  var st=document.getElementById('scoreText');
+  var tt=document.getElementById('tierText');
+  var ad=document.getElementById('adviceText');
+  var TOTAL=10;
+  document.querySelectorAll('#quiz .q').forEach(function(q){
+    var btns=q.querySelectorAll('.op');
+    btns.forEach(function(btn){
+      btn.addEventListener('click',function(){
+        if(q.dataset.done==='1')return;
+        var v=btn.dataset.r==='1';
+        btns.forEach(function(b){b.classList.remove('on')});
+        btn.classList.add('on');
+        q.dataset.done='1';
+        answered++;if(v)score++;
+        render();
+      });
+    });
+  });
+  function render(){
+    st.textContent='风险信号：'+score+' / '+TOTAL+'（已答 '+answered+' 题）';
+    if(answered<TOTAL){
+      tt.textContent='继续作答，答完全部 '+TOTAL+' 题查看体质结论。';
+      tt.className='tier';ad.textContent='';return;
+    }
+    if(score<=2){
+      tt.textContent='清醒型：你不容易被忽悠。';
+      tt.className='tier green';
+      ad.textContent='保持你的习惯：延迟决定、独立核实、和人商量。也把这份手册转给容易心软的家人。';
+    }else if(score<=5){
+      tt.textContent='易感型：你在情绪上头时可能中招。';
+      tt.className='tier mid';
+      ad.textContent='记住三个触发器：「我怕失去」「我已经投入很多」「我和别人不一样」。这三个念头出现时，先停手，睡一觉再决定。';
+    }else{
+      tt.textContent='高危型：骗子的剧本正是为你设计的。';
+      tt.className='tier red';
+      ad.textContent='从今天起执行硬规则：大额支出必与家人商量、转账前必拨96110核实、任何「今天必须定」一律拒绝。把十戒抄下来贴在钱包旁。';
+    }
+  }
+
+  /* 打印时展开全部展品 */
+  window.addEventListener('beforeprint',function(){
+    document.querySelectorAll('details:not([open])').forEach(function(d){d.setAttribute('open','')});
+  });
+})();
+</script>
+</body>
+</html>

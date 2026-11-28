@@ -15,3 +15,4 @@ title = '静态页面索引'
 9. [门窗玻璃计算器](/navi/menchuangboli.html)或者[门窗玻璃计算器2](/menchuangboli.html)
 10. [账单查询1](/navi/zhangdan-chaxun.html)或者[账单查询2](/zhangdan-chaxun.html)
 11. [各种指南](/navi/zhinan/)或者[账单查询2](/zhinan/)
+12. [防骗网站](/navi/fangpian.html)或者[防骗网站2](/fangpian.html)
