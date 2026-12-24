@@ -2075,6 +2075,7 @@ async function diceAnim(count, total){
 }
 async function walkAnim(steps){
   const p = cur();
+  const startPos = p.pos;
   const size = p.status === "fast" ? 40 : 24;
   for (let s = 0; s < steps; s++){
     p.pos = (p.pos + 1) % size;
@@ -2082,6 +2083,7 @@ async function walkAnim(steps){
     sfx.click();
     await sleep(U.fast ? 45 : 150);
   }
+  p.pos = startPos; // 动画只负责“看着走”；真正落点/发薪/落格结算交给随后 AI.exec("move") 的 E.move 一次完成（否则会走两次）
 }
 
 /* ---------- 驱动循环 ---------- */
@@ -2405,7 +2407,7 @@ function rangeMeter(price, r){
   const zone = pct <= 33 ? "低位" : pct >= 67 ? "高位" : "中位";
   return `<div class="rangeMeter">
     <div class="rmBar"><span style="left:${pct}%"></span></div>
-    <div class="rmLabels"><span>¥${r[0]}</span><span>现价处于 <b>${pct}%</b> · ${zone}</span><span>¥${r[1]}</span></div>
+    <div class="rmLabels"><span>¥${r[0]}</span><span>机会价处于 <b>${pct}%</b> · ${zone}</span><span>¥${r[1]}</span></div>
   </div>`;
 }
 function buyPreviewHTML(st, p, card){
@@ -2447,7 +2449,8 @@ function dealRows(card){
   if (card.kind === "stock"){
     const p = cur(), sym = card.sym, r = STOCK_SYMS[sym].range, hold = p.stocks[sym];
     const dRows = [
-      ["现价", "<b>¥" + card.price + "</b> / 股"],
+      ["机会价", "<b>¥" + card.price + "</b> / 股"],
+      ["当前市价", "¥" + U.st.market[sym] + " / 股"],
       ["历史价格区间", "¥" + r[0] + " ~ ¥" + r[1]],
       ["我的持仓", hold ? hold.shares + " 股 @ ¥" + hold.avg : "无"],
       ["可用现金", money(p.cash)],
@@ -2490,7 +2493,7 @@ function suggestionFor(st, p){
     if (card.kind === "stock"){
       const a = AI.evalCard(st, adviceP, card);
       const pos = stockPos(card.price, STOCK_SYMS[card.sym].range);
-      return "现价处于历史区间 " + pos + "% 位置（" + (pos <= 33 ? "低位" : pos >= 67 ? "高位" : "中位") + "）· 稳健模型" + (a.act === "buyShares" ? "认为可考虑买入（约 " + a.n + " 股）。" : "建议观望。");
+      return "机会价处于历史区间 " + pos + "% 位置（" + (pos <= 33 ? "低位" : pos >= 67 ? "高位" : "中位") + "）· 稳健模型" + (a.act === "buyShares" ? "认为可考虑买入（约 " + a.n + " 股）。" : "建议观望。");
     }
     if (card.kind === "re" || card.kind === "biz"){
       if (!card.cf) return "";
