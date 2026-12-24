@@ -16,3 +16,4 @@ title = '静态页面索引'
 10. [账单查询1](/navi/zhangdan-chaxun.html)或者[账单查询2](/zhangdan-chaxun.html)
 11. [各种指南](/navi/zhinan/)或者[账单查询2](/zhinan/)
 12. [防骗网站](/navi/fangpian.html)或者[防骗网站2](/fangpian.html)
+13. [现金流游戏1](/navi/cashflow.html)或者[现金流游戏2](/cashflow.html)
