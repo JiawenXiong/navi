@@ -360,7 +360,7 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
   #boardCol{padding:0 8px var(--boardReserve, 8px)}
   #playerStrip{width:100%;justify-content:flex-start;flex-wrap:wrap;row-gap:6px}
   #playerStrip .pchip{flex:none;max-width:100%}
-  .boardOuter{padding-top:2px}
+  .boardOuter{padding-top:2px;align-items:flex-start}
   #boardBox{width:min(100%, var(--boardAvail, calc(100dvh - 200px)));min-width:0}
   .cell .lb{font-size:9px;-webkit-line-clamp:1}
   .cell .ic{font-size:11px}
@@ -2260,26 +2260,23 @@ function humanEnd(){
 function syncMobileMetrics(){
   const root = document.documentElement;
   if (window.innerWidth >= 1100){
-    root.style.removeProperty("--apH");
     root.style.removeProperty("--boardAvail");
     root.style.removeProperty("--boardReserve");
     return;
   }
-  const ap = $("#actionPanel"), kpi = $("#kpiBar"), dock = $("#dock");
-  if (!ap) return;
-  const hidden = ap.classList.contains("hidden");
-  const apH = hidden ? 0 : ap.offsetHeight;
+  const kpi = $("#kpiBar"), dock = $("#dock");
+  if (!kpi) return;
   const dockH = dock ? dock.offsetHeight : 57;
-  const kpiBottom = kpi ? kpi.getBoundingClientRect().bottom : 0;
-  const apBottom = hidden ? 0 : (parseFloat(getComputedStyle(ap).bottom) || 58);
-  const apTop = hidden ? window.innerHeight - dockH - 10 : window.innerHeight - apBottom - apH;
+  const kpiBottom = kpi.getBoundingClientRect().bottom;
+  // v1.44：棋盘尺寸不再跟随底部决策卡片（#actionPanel）的实时高度变化。
+  // 棋盘只用于演示动画，卡片允许直接盖在上面；用固定的视口下界（dock 上 10px）来算。
+  const stableBottom = window.innerHeight - dockH - 10;
   // v1.34：棋盘已压扁（rat 7:5 / ft 11:8），宽 = 可用高度 × 宽高比，把横向也吃满
   const ar = (fbt => fbt ? 11 / 8 : 7 / 5)(typeof boardFor === "function" && U.st && boardFor(cur()) === "ft");
-  const availH = Math.max(50, Math.floor(apTop - kpiBottom - 20));
+  const availH = Math.max(50, Math.floor(stableBottom - kpiBottom - 20));
   const avail = Math.max(60, Math.min(window.innerWidth - 16, Math.floor(availH * ar)));
-  root.style.setProperty("--apH", apH + "px");
   root.style.setProperty("--boardAvail", avail + "px");
-  root.style.setProperty("--boardReserve", (dockH + 10 + (hidden ? 0 : apH + 8)) + "px");
+  root.style.setProperty("--boardReserve", (dockH + 10) + "px");
 }
 function renderKpi(p){
   const el = $("#kpiBar"); if (!el) return;
@@ -3336,7 +3333,6 @@ window.addEventListener("resize", () => {
 if (typeof ResizeObserver !== "undefined"){
   try {
     const _ro = new ResizeObserver(() => { if (U.st) syncMobileMetrics(); });
-    _ro.observe($("#actionPanel"));
     _ro.observe($("#kpiBar"));
   } catch (e) {}
 }
