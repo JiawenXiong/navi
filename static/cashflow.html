@@ -112,6 +112,8 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
 .pchip .info{font-size:12px;color:var(--ink-2)}
 .pchip.active{border-color:var(--acc);box-shadow:var(--shadow-1)}
 .pchip:hover{border-color:var(--acc)}
+.pchip.viewing:not(.active){border-color:var(--acc-deep);box-shadow:0 0 0 2px var(--acc-soft),var(--shadow-1)}
+.pchip.viewing:not(.active)::after{content:"查看中";font-size:10px;line-height:1.4;padding:1px 6px;border-radius:999px;background:var(--acc-deep);color:#fff;font-weight:700}
 .pchip .badge{
   font-size:11px;padding:1px 8px;border-radius:var(--r-pill);
   background:var(--violet-soft);color:var(--violet);font-weight:600;
@@ -120,6 +122,27 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
 .st.ft{background:var(--gold);color:#fff}
 .st.lost{background:var(--neg-soft);color:var(--neg)}
 .st.won{background:var(--acc);color:#fff}
+/* v1.35 宽屏玩家列表：表格（原先 chips 在收窄的棋盘列里会溢出被遮） */
+#playerStrip.is-table{display:block;overflow-x:visible;padding:6px 14px 2px;width:100%}
+.ptable{width:100%;border-collapse:collapse;font-size:12.5px}
+.ptable th{font-size:11px;font-weight:600;color:var(--ink-3);text-align:left;padding:1px 8px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ptable td{padding:3px 8px;border-bottom:1px solid var(--line-2);vertical-align:middle;white-space:nowrap}
+.ptable tbody tr{cursor:pointer}
+.ptable tbody tr:hover{background:var(--panel-2)}
+.ptable tbody tr.active{background:var(--acc-soft)}
+.ptable tbody tr.active td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.ptable tbody tr:last-child td{border-bottom:none}
+.ptable .num{text-align:right;font-variant-numeric:tabular-nums}
+.ptable th.num{text-align:right}
+.ptable .pn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.ptable .pn .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.ptable .pn b{font-weight:600}
+.ptable .badge{font-size:10px;padding:1px 6px;border-radius:999px;background:var(--violet-soft);color:var(--violet);font-weight:600;margin-left:6px}
+.ptable .pturn{font-size:10.5px;color:var(--acc-deep);margin-left:6px;font-weight:700}
+.ptable .pst{display:inline-block;font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 6px;background:var(--panel-2);color:var(--ink-3)}
+.ptable .pst.ft{background:var(--gold);color:#fff}
+.ptable .pst.lost{background:var(--neg-soft);color:var(--neg)}
+.ptable .pst.won{background:var(--acc);color:#fff}
 
 /* ---------- 主区布局 ---------- */
 #main{display:flex;height:calc(100dvh - 54px);overflow:hidden}
@@ -158,13 +181,16 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
 .cell.t-gam{background:#eef3fa;border-color:#d5e0ef}
 .cell.t-cfd{background:var(--blue-soft);border-color:#d2e0ee}
 .cell.t-biz{background:#f4f6f1}
-.tokLayer{position:absolute;inset:auto 1px 1px 1px;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;z-index:3}
+.tokLayer{position:absolute;inset:auto 1px 1px 1px;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-items:center;z-index:3}
 .tok{
   width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  color:#fff;font-size:10px;font-weight:700;border:1.5px solid #fff;
+  color:#fff;font-size:10px;font-weight:700;border:1.5px solid #fff;line-height:1;
   box-shadow:0 1px 3px rgba(0,0,0,.35);animation:tokpop .25s ease;
 }
-.tok.me{width:21px;height:21px;font-size:11.5px}
+/* v1.41：大屏 4 人时 flex-wrap 会排成 3+1；≤430 的小屏 6px 单行点不在此列（min-width:431px） */
+@media (min-width:431px){
+  .tokLayer[data-n="4"]{display:grid;grid-template-columns:repeat(2,17px);justify-content:center;justify-items:center;align-content:end;align-items:center;gap:2px}
+}
 @keyframes tokpop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 
 /* 中央操作面板（桌面=棋盘中心，移动=底部卡片） */
@@ -229,10 +255,20 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
 .fsRow .v{font-weight:600;white-space:nowrap}
 .fsRow .n{color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fsRow.payday{border-top:1px solid var(--line-2);margin-top:6px;padding-top:7px;font-size:14.5px}
+.fsRow.exitRate{border-top:1px dashed var(--line-2);margin-top:5px;padding-top:6px}
+.exitBar{display:inline-block;width:64px;height:6px;border-radius:999px;background:#e8eee9;overflow:hidden;margin-left:6px;vertical-align:middle}
+.exitBar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#65c19b,#1e9c73)}
 .fsRow.payday .v{font-size:16px}
-.assetRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;font-size:13px;background:var(--panel-2);margin:3px 0}
-.assetRow .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.assetRow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;padding:5px 8px;border-radius:8px;font-size:13px;background:var(--panel-2);margin:3px 0}
+.assetRow .n{flex:1;min-width:4em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .assetRow .m{color:var(--ink-2);font-size:12px;white-space:nowrap}
+.assetRow.stockRow{flex-wrap:wrap}
+.assetRow.stockRow .n{flex:1}
+.assetRow.stockRow .m{flex:0 0 100%;white-space:normal;font-size:11.5px;line-height:1.45}
+#sideBody{overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#sideBody::-webkit-scrollbar{width:6px;height:6px}
+#sideBody::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
+#sideBody::-webkit-scrollbar-track{background:transparent}
 .assetRow .act{flex:none;display:flex;gap:4px}
 .assetHead{display:flex;justify-content:space-between;align-items:center;margin:10px 0 2px}
 .assetHead b{font-size:13px}
@@ -322,12 +358,17 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
   #main{flex-direction:column}
   #sideCol{display:none}
   #boardCol{padding:0 8px var(--boardReserve, 8px)}
-  #playerStrip{width:100%;justify-content:flex-start}
-  #playerStrip .pchip{flex:none}
+  #playerStrip{width:100%;justify-content:flex-start;flex-wrap:wrap;row-gap:6px}
+  #playerStrip .pchip{flex:none;max-width:100%}
   .boardOuter{padding-top:2px}
   #boardBox{width:min(100%, var(--boardAvail, calc(100dvh - 200px)));min-width:0}
   .cell .lb{font-size:9px;-webkit-line-clamp:1}
-  .cell .ic{font-size:12px}
+  .cell .ic{font-size:11px}
+  /* v1.34：压扁棋盘（7×7→7×5、11×11→11×8 的宽高比），把高度还给数据/操作区 */
+  #ratBoard{aspect-ratio:7 / 5}
+  #ftBoard{aspect-ratio:11 / 8}
+  #ftBoard .ic{display:none}
+  .board{gap:2px;padding:4px}
   /* 中央面板转为底部卡片 */
   #actionPanel{
     position:fixed;left:8px;right:8px;top:auto;bottom:calc(58px + env(safe-area-inset-bottom));
@@ -356,6 +397,7 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
   #drawerBox .tabbar{border-radius:18px 18px 0 0}
   #drawerBox .tabBody{min-height:40dvh}
 }
+@media (max-width:1249px){#playerStrip{flex-wrap:wrap;row-gap:6px}#playerStrip .pchip .info{display:none}}
 @media (min-width:1100px){#actionPanel.hidden{visibility:hidden}}
 @media (max-width:640px){
   #topbar{height:48px;padding:0 10px;gap:6px}
@@ -365,17 +407,47 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
   #roundInfo{display:none}
   .pchip{padding:6px 10px}
   .pchip .info{display:none}
+  #playerStrip .pchip .badge{display:none}
   .startLeft{padding:22px 18px}
   #screenStart{flex-direction:column}
   .startRight{width:100%;border-left:none;border-top:1px solid var(--line)}
 }
+/* v1.40 小屏棋盘：棋盘只能 271 宽时（390 四人）格子只有 ~25px 高，原 11/9px 字号+4 个 17px 点都会溢出被裁 */
+@media (max-width:430px){
+  .cell{padding:1px;gap:1px}
+  .cell .ic{font-size:10px}
+  .cell .lb{font-size:8px;line-height:1.1;letter-spacing:.2px}
+  .cell.hasTok .ic{display:none}
+  .cell.hasTok .tokLayer{position:static;inset:auto;gap:1px}
+  .tok{width:11px;height:11px;font-size:6.5px;border-width:1px}
+  .tokLayer[data-n="2"] .tok{width:10px;height:10px;font-size:6.5px}
+  .tokLayer[data-n="3"] .tok{width:8px;height:8px;font-size:0;border-width:1px}
+  .tokLayer[data-n="4"] .tok{width:6px;height:6px;font-size:0;border-width:1px}
+}
+/* v1.40：≤400 再压缩 chip，让 4 个玩家在 390/360 也能一行，避免换行把棋盘压小 */
+@media (max-width:400px){
+  #playerStrip{gap:4px;padding-left:8px;padding-right:8px}
+  #playerStrip .pchip{padding:5px 6px;gap:4px;font-size:13px}
+  #playerStrip .pchip .dot{width:10px;height:10px}
+}
 
-/* ---------- 结算 ---------- */
-.rankRow{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px 12px;align-items:center;
-  padding:8px 6px;border-bottom:1px dashed var(--line);font-size:14px}
-.rankRow .rk{font-weight:800;color:var(--ink-3);width:22px;text-align:center}
-.rankRow .nm{font-weight:700}
-.rankRow .m{color:var(--ink-2);font-size:12.5px}
+/* ---------- 结算（v1.36：排行改真正的表格，列宽一致、数字右对齐） ---------- */
+.rankWrap{overflow-x:auto}
+.rankTable{width:100%;border-collapse:collapse;font-size:13px}
+.rankTable th{text-align:left;font-size:11px;font-weight:600;color:var(--ink-3);padding:2px 5px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rankTable td{padding:7px 5px;border-bottom:1px dashed var(--line);vertical-align:middle;white-space:nowrap}
+.rankTable tbody tr:last-child td{border-bottom:none}
+.rankTable .num{text-align:right;font-variant-numeric:tabular-nums}
+.rankTable th.num{text-align:right}
+.rankTable .rk{font-weight:800;color:var(--ink-3);text-align:center;width:1.8em;padding-left:0;padding-right:0}
+.rankTable .nm{font-weight:700}
+.rankTable .m{color:var(--ink-2);font-size:12px}
+@media (max-width:640px){
+  .rankTable{font-size:12px}
+  .rankTable th{font-size:10.5px;padding:2px 3px 4px}
+  .rankTable td{padding:6px 3px}
+  .rankTable .m{font-size:11px}
+}
 
 .centerPlate{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
@@ -397,12 +469,33 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
 .kpiBar .ki .lb{font-size:11.5px;color:var(--ink-3)}
 .kpiBar .ki b{font-size:13.5px;color:var(--ink);font-variant-numeric:tabular-nums}
 .kpiBar .era{margin-left:auto;color:var(--acc-deep);font-weight:700;font-size:12px}
+/* v1.36：移动端 KPI 对齐网格（放在全局 .kpiBar 之后才覆盖得了 flex） */
+@media (max-width:1099px){
+  .kpiBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px;padding:4px 12px 4px;align-items:baseline}
+  .kpiBar .ki{display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-width:0}
+  .kpiBar .ki .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .kpiBar .ki b{flex:none;text-align:right}
+  .kpiBar .era{grid-column:1 / -1;margin-left:0}
+}
+@media (min-width:430px) and (max-width:1099px){.kpiBar{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1250px){
   #kpiBar{display:none}
   #financeBox .tabbar{display:none}
-  #sideCol{width:440px}
+  /* v1.34：棋盘收窄、侧栏吃满剩余宽度，报表用两列并排（原来棋盘列 900 宽只放 618 棋盘，左右各空 144） */
+  #main{display:grid;grid-template-columns:clamp(480px, 38vw, 620px) minmax(0, 1fr);width:100%;max-width:1600px;margin:0 auto}
+  #sideCol{width:auto;padding:12px 14px 12px 10px}
   .secTitle{font-size:13px;font-weight:800;letter-spacing:1px;color:var(--acc-deep);margin:6px 0 4px}
   .secTitle:first-child{margin-top:0}
+}
+@media (min-width:1400px){
+  .wideGrid{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.08fr);gap:0 20px;align-items:start}
+  .wideGrid .wideCol{min-width:0}
+  .wideGrid .secTitle{margin-top:0}
+}
+@media (min-width:1250px) and (max-width:1399px){
+  .wideGrid .wideCol + .wideCol{border-top:1px solid var(--line-2);margin-top:10px;padding-top:6px}
+  /* 棋盘列收窄后，玩家条按内容宽居中会左右溢出被裁 → 撑满列宽并允许换行 */
+  #playerStrip{width:100%;flex-wrap:wrap;justify-content:flex-start;row-gap:4px}
 }
 @media (min-width:1250px){
   .fsGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
@@ -452,7 +545,7 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
     <div style="display:flex;flex-direction:column;gap:6px;margin-top:2px">
       <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer">
         <input type="checkbox" id="optQuick"> 快速模式
-        <span class="tiny">起始现金 = 月薪 · 每回合掷 2 枚骰子</span>
+        <span class="tiny">每回合掷 2 枚骰子 · 剁手开销 ×2.5（起始现金同普通）</span>
       </label>
       <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer">
         <input type="checkbox" id="optLastStand"> 最后存活者获胜
@@ -709,8 +802,7 @@ const DREAMS = [
 ];
 
 /* —— 老鼠赛跑 24 格：pay 发薪 / op 机会 / do 剁手 / ch 慈善 / baby 添丁 / down 裁员 —— */
-const RAT_BOARD = ["pay","op","op","do","op","op","ch","op","do","down","pay","op",
-                   "op","baby","op","do","pay","op","op","do","op","op","do","op"];
+const RAT_BOARD = ["pay","op","op","do","op","pay","ch","op","do","down","pay","op","op","baby","op","do","pay","op","op","do","op","pay","do","op"];
 
 /* —— 快车道 40 格 —— */
 const FT_BOARD = [
@@ -910,9 +1002,9 @@ const ERAS = [
  *  引擎（纯逻辑，无 DOM 依赖）
  * ============================================================ */
 const E = (() => {
-  const RAT_PAY = [0,10,16];            // 老鼠赛跑发薪格
+  const RAT_PAY = [0,5,10,16,21];        // 老鼠赛跑发薪格（v1.26：3→5 格，加快节奏）
   const FT_PAY  = [10,18,30,38];        // 快车道现金流日
-  const MAX_KIDS = 3, CHARITY_TURNS = 3, DOWNSIZE_SKIP = 1;
+  const MAX_KIDS = 3, CHARITY_TURNS = 3, DOWNSIZE_SKIP = 1, DOODAD_COST_MULT = 1.4, QUICK_DOODAD_COST_MULT = 2.5; // v1.31 剁手×1.4；v1.32 快速模式剁手×2.5
   let uidSeq = 1; const uid = () => "a" + (uidSeq++);
 
   const rnd = (n) => Math.floor(Math.random() * n) + 1;   // 1..n
@@ -925,6 +1017,11 @@ const E = (() => {
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
+  }
+  function dealWeight(c){
+    if (c.kind !== "re" && c.kind !== "biz") return 1;
+    const price = c.kind === "re" || (c.kind === "biz" && c.mortgage != null) ? c.down : c.cost;
+    return (c.cf || 0) / Math.max(1, price) >= 0.05 ? 2 : 1;
   }
   function buildDeck(base, repeats){
     const arr = [];
@@ -946,8 +1043,8 @@ const E = (() => {
                dividend: !!opts.dividend, insurance: !!opts.insurance, era: !!opts.era,
                transfer: !!opts.transfer, peerLoan: !!opts.peerLoan },
       decks: {
-        small: {draw: buildDeck(SMALL_DEALS), disc: []},
-        big:   {draw: buildDeck(BIG_DEALS, c => c.kind === "market" ? 2 : 1), disc: []},
+        small: {draw: buildDeck(SMALL_DEALS, dealWeight), disc: []},
+        big:   {draw: buildDeck(BIG_DEALS, c => (c.kind === "market" ? 2 : 1) * dealWeight(c)), disc: []},
       },
       market: {}, doodadDisc: [],
     };
@@ -959,7 +1056,7 @@ const E = (() => {
       st.players.push({
         i, name: seat.name || ("玩家" + (i + 1)), color: COLORS[i % COLORS.length],
         ai: !!seat.ai, style: seat.style || "bal", career: c,
-        cash: opts.quickStart ? c.salary : 2000, kids: 0, skip: 0, charity: 0, status: "play",
+        cash: 2000, kids: 0, skip: 0, charity: 0, status: "play",
         pos: 0, loans: [], peerDebts: [], props: [], stocks: {},
         dream: chosenDream || DREAMS[Math.floor(Math.random() * DREAMS.length)],
         ftIncome: 0, ftTarget: 0, ftAssets: [],
@@ -1032,6 +1129,7 @@ const E = (() => {
         advance(st); continue;
       }
       st.phase = "pre"; st.pending = null;
+      for (const q of st.players) checkExit(st, q);
       return;
     }
   }
@@ -1115,7 +1213,8 @@ const E = (() => {
         cost = Math.max(400, Math.round(fin0.passive * card.cfMult / 10) * 10);
       } else {
         const scale = clamp(fin0.income / 15000, 0.35, 8);
-        cost = Math.max(400, Math.round(card.cost * scale / 10) * 10);
+        const dm = st.rules && st.rules.quickStart ? QUICK_DOODAD_COST_MULT : DOODAD_COST_MULT;
+        cost = Math.max(400, Math.round(card.cost * scale * dm / 10) * 10);
       }
       const shortfall = payOrCover(st, p, cost);
       p.stats.doodads++;
@@ -1473,11 +1572,13 @@ const E = (() => {
     const p = st.players[st.turn];
     const l = p.loans[idx];
     if (!l) return false;
-    const amt = clamp(Math.round(amount), 0, Math.min(l.bal, p.cash));
+    const amt = Math.min(Math.round(amount * 100) / 100, l.bal, p.cash);
     if (amt <= 0) return false;
-    l.bal -= amt; p.cash -= amt;
+    l.bal = Math.round((l.bal - amt) * 100) / 100;
+    p.cash = Math.round((p.cash - amt) * 100) / 100;
     if (l.bal <= 0.001){ p.loans.splice(idx, 1); }
     log(st, p, "还款 " + fmt(amt));
+    checkExit(st, p);
     return true;
   }
   function repayCareerDebt(st, key){
@@ -1588,6 +1689,7 @@ const E = (() => {
     d.bal -= amt;
     if (d.bal <= 0.001) p.peerDebts.splice(debtIdx, 1);
     log(st, p, "归还 " + (lender ? lender.name : "债主") + " 民间借款 " + fmt(amt));
+    checkExit(st, p);
     return true;
   }
   function peerCollect(st, borrowerIdx, debtIdx){
@@ -1603,6 +1705,7 @@ const E = (() => {
     d.bal -= amt;
     if (d.bal <= 0.001) b.peerDebts.splice(debtIdx, 1);
     log(st, lender, "催收：从 " + b.name + " 收回 " + fmt(amt) + " 民间借款");
+    checkExit(st, b);
     return true;
   }
   function isSolo(st){ // 只剩一名活跃玩家
@@ -1940,7 +2043,7 @@ function showScreen(id){
 }
 function refreshStartHint(){
   const has = !!loadSaved();
-  $("#btnContinue").style.display = has ? "" : "none";
+  $("#btnContinue").style.display = has ? "inline-flex" : "none"; // #btnContinue{display:none} 的 id 优先级会压过 .btn，必须给明确值
   let txt = has ? "检测到本地存档，可随时续玩。" : "进度会自动保存在本设备浏览器中。";
   const hist = readHistory();
   if (hist.length){
@@ -2029,11 +2132,13 @@ function buildBoards(){
   addPlate($("#ftBoard"), 11);
 }
 function cur(){ return U.st.players[U.st.turn]; }
-function boardFor(p){ return (U.board === "auto" ? (p.status === "fast" ? "ft" : "rat") : U.board); }
+function boardFor(p){ return (U.board === "auto" ? (isFastLane(p) ? "ft" : "rat") : U.board); }
 function placeTokens(){
   ["ratBoard", "ftBoard"].forEach(id => {
     const el = $("#" + id);
     el.querySelectorAll(".here").forEach(x => x.classList.remove("here"));
+    el.querySelectorAll(".hasTok").forEach(x => x.classList.remove("hasTok"));
+    el.querySelectorAll(".tokLayer").forEach(x => { x.dataset.n = "0"; });
     el.querySelectorAll(".tok").forEach(x => x.remove());
   });
   U.st.players.forEach(p => {
@@ -2043,10 +2148,13 @@ function placeTokens(){
     const tok = document.createElement("div");
     tok.className = "tok" + (p.i === U.st.turn ? " me" : "");
     tok.style.background = p.color;
+    tok.title = p.name;
     tok.textContent = (p.name || "?").replace("AI·", "").slice(0, 1);
     cell.querySelector(".tokLayer").appendChild(tok);
+    cell.classList.add("hasTok");
     if (p.i === U.st.turn) cell.classList.add("here");
   });
+  document.querySelectorAll(".tokLayer").forEach(x => { x.dataset.n = String(x.children.length); });
   const b = boardFor(cur());
   $("#ratBoard").style.display = b === "rat" ? "grid" : "none";
   $("#ftBoard").style.display = b === "ft" ? "grid" : "none";
@@ -2165,7 +2273,10 @@ function syncMobileMetrics(){
   const kpiBottom = kpi ? kpi.getBoundingClientRect().bottom : 0;
   const apBottom = hidden ? 0 : (parseFloat(getComputedStyle(ap).bottom) || 58);
   const apTop = hidden ? window.innerHeight - dockH - 10 : window.innerHeight - apBottom - apH;
-  const avail = Math.max(60, Math.min(window.innerWidth - 16, Math.floor(apTop - kpiBottom - 20)));
+  // v1.34：棋盘已压扁（rat 7:5 / ft 11:8），宽 = 可用高度 × 宽高比，把横向也吃满
+  const ar = (fbt => fbt ? 11 / 8 : 7 / 5)(typeof boardFor === "function" && U.st && boardFor(cur()) === "ft");
+  const availH = Math.max(50, Math.floor(apTop - kpiBottom - 20));
+  const avail = Math.max(60, Math.min(window.innerWidth - 16, Math.floor(availH * ar)));
   root.style.setProperty("--apH", apH + "px");
   root.style.setProperty("--boardAvail", avail + "px");
   root.style.setProperty("--boardReserve", (dockH + 10 + (hidden ? 0 : apH + 8)) + "px");
@@ -2173,22 +2284,35 @@ function syncMobileMetrics(){
 function renderKpi(p){
   const el = $("#kpiBar"); if (!el) return;
   const f = E.fin(p);
+  const exitRate = f.expenses > 0 ? Math.min(100, Math.max(0, Math.round(f.passive / f.expenses * 100))) : 0;
+  const ftRate = p.ftTarget > 0 ? Math.min(100, Math.max(0, Math.round(p.ftIncome / p.ftTarget * 100))) : 0;
   const ki = (lb, v, cls) => `<span class="ki"><span class="lb">${lb}</span><b class="${cls || ""}">${v}</b></span>`;
   let h = "";
-  if (p.status === "fast"){
+  if (isFastLane(p)){
     h += ki("现金", money(p.cash));
     h += ki("现金流日收入", money(p.ftIncome), "pos");
-    h += ki("目标", money(p.ftTarget));
+    h += ki("目标进度", ftRate + "%", "gold");
   } else {
     h += ki("现金", money(p.cash));
     h += ki("月现金流", money(f.payday), f.payday >= 0 ? "pos" : "negv");
     h += ki("被动收入", money(f.passive), "gold");
     h += ki("总支出", money(f.expenses));
+    h += ki("被动完成率", exitRate + "%", "gold");
     h += ki("距出圈还差", money(Math.max(0, f.expenses - f.passive)));
     h += ki("可借额度", money(Math.max(0, f.bankRoom)));
+    const propDebt = p.props.reduce((s, a) => s + (a.mortgage || 0), 0);
+    const careerDebt = ["housing", "car", "card", "retail", "school"].reduce((s, k) => s + ((p.career[k] && p.career[k].balance) || 0), 0);
+    const peerDebt = (p.peerDebts || []).reduce((s, d) => s + (d.bal || 0), 0);
+    h += ki("股票市值", money(f.stocksVal));
+    h += ki("资产项", p.props.length + " 项");
+    h += ki("总负债", money(f.bankUsed + propDebt + careerDebt + peerDebt));
   }
   if (U.st.era) h += `<span class="era">时代：${esc(U.st.era.name)}</span>`;
   el.innerHTML = h;
+}
+function syncPlayerView(){
+  if (!U.st) return;
+  $$("#playerStrip [data-act='viewP']").forEach(el => el.classList.toggle("viewing", +el.dataset.arg === U.view));
 }
 function renderAll(){
   if (!U.st) return;
@@ -2197,18 +2321,39 @@ function renderAll(){
   $("#btnSound").textContent = U.sound ? "音效 开" : "音效 关";
   $("#btnSpeed").textContent = U.fast ? "动画 极速" : "动画 标准";
   const strip = $("#playerStrip");
-  strip.innerHTML = st.players.map(q => {
-    const f = E.fin(q);
-    const passive = q.status === "fast" ? q.ftIncome : f.passive;
-    const badge = q.ai ? `<span class="badge">${STYLE_NAME[q.style] || "AI"}</span>` : "";
-    const stc = q.status === "fast" ? '<span class="st ft">快车道</span>' : q.status === "lost" ? '<span class="st lost">破产</span>' : q.status === "won" ? '<span class="st won">达成</span>' : "";
-    return `<button class="pchip ${q.i === st.turn ? "active" : ""}" data-act="viewP" data-arg="${q.i}">
-      <span class="dot" style="background:${q.color}"></span>
-      <span class="nm">${esc(q.name)}</span>${badge}${stc}
-      <span class="info num">现金 ${money(q.cash)} · 被动 ${money(passive)}/月</span>
-    </button>`;
-  }).join("");
-  renderKpi(p);
+  if (window.innerWidth >= 1250){
+    // v1.35 宽屏：玩家列表改表格，避免 chips 在收窄后的棋盘列（480~620px）里溢出/被遮
+    strip.classList.add("is-table");
+    strip.innerHTML = `<table class="ptable"><thead><tr><th>玩家</th><th>状态</th><th class="num">现金</th><th class="num">被动 / 月</th><th class="num">月现金流</th></tr></thead><tbody>`
+      + st.players.map(q => {
+        const passive = shownPassive(q);
+        const f = E.fin(q);
+        const stTxt = q.status === "fast" ? "快车道" : q.status === "lost" ? "破产" : q.status === "won" ? "已达成" : "鼠道";
+        const stCls = q.status === "fast" ? "ft" : q.status === "lost" ? "lost" : q.status === "won" ? "won" : "";
+        return `<tr class="pRow${q.i === st.turn ? " active" : ""}" data-act="viewP" data-arg="${q.i}" title="点击查看 ${esc(q.name)} 的报表">
+          <td class="pn"><span class="dot" style="background:${q.color}"></span><b>${esc(q.name)}</b>${q.ai ? `<span class="badge">${STYLE_NAME[q.style] || "AI"}</span>` : ""}${q.i === st.turn ? '<span class="pturn">轮到</span>' : ""}</td>
+          <td><span class="pst ${stCls}">${stTxt}</span></td>
+          <td class="num">${money(q.cash)}</td>
+          <td class="num">${money(passive)}</td>
+          <td class="num ${q.status === "play" && f.payday < 0 ? "negv" : ""}">${q.status === "play" ? money(f.payday) : "—"}</td>
+        </tr>`;
+      }).join("") + `</tbody></table>`;
+  } else {
+    strip.classList.remove("is-table");
+    strip.innerHTML = st.players.map(q => {
+      const f = E.fin(q);
+      const passive = shownPassive(q);
+      const badge = q.ai ? `<span class="badge">${STYLE_NAME[q.style] || "AI"}</span>` : "";
+      const stc = q.status === "fast" ? '<span class="st ft">快车道</span>' : q.status === "lost" ? '<span class="st lost">破产</span>' : q.status === "won" ? '<span class="st won">达成</span>' : "";
+      return `<button class="pchip ${q.i === st.turn ? "active" : ""}" data-act="viewP" data-arg="${q.i}">
+        <span class="dot" style="background:${q.color}"></span>
+        <span class="nm">${esc(q.name)}</span>${badge}${stc}
+        <span class="info num">现金 ${money(q.cash)} · 被动 ${money(passive)}/月</span>
+      </button>`;
+    }).join("");
+  }
+  renderKpi(st.players[U.view]);
+  syncPlayerView();
   placeTokens();
   ["ratBoard", "ftBoard"].forEach(id => {
     const pl = $("#" + id + "-plate .cpInfo");
@@ -2260,13 +2405,17 @@ function fsHTML(p){
   h += row("总支出", money(f.expenses), "negv");
   h += '</div></div>';
   h += `<div class="fsRow payday" title="每次经过或停在「发薪日」格领取一次（经过一次 = 过了一个月）"><span class="n"><b>月现金流</b></span><span class="v num ${f.payday >= 0 ? "pos" : "negv"}">${money(f.payday)}</span></div>`;
-  if (p.status === "fast"){
+  if (isFastLane(p)){
     h += `<div class="tiny">银行可借额度 ${money(Math.max(0, f.bankRoom))}（上限 ${money(f.bankMax)}）</div>`;
     h += `<hr class="sep"><div class="fsTitle">快车道</div>`;
     h += row("现金流日收入", money(p.ftIncome), "pos");
     h += row("获胜目标", money(p.ftTarget));
+    const ftRate = p.ftTarget > 0 ? Math.min(100, Math.max(0, Math.round(p.ftIncome / p.ftTarget * 100))) : 0;
+    h += `<div class="fsRow exitRate" title="现金流日收入 ${money(p.ftIncome)} ÷ 获胜目标 ${money(p.ftTarget)}"><span class="n"><b>快车道完成进度</b></span><span class="v num ${ftRate >= 100 ? "pos" : "gold"}">${ftRate}%<span class="exitBar" aria-hidden="true"><span style="width:${ftRate}%"></span></span></span></div>`;
     h += row("梦想", esc(p.dream ? p.dream.name : "—") + (p.dream ? " · " + money(p.dream.price) : ""));
   } else {
+    const rate = f.expenses > 0 ? Math.min(100, Math.max(0, Math.round(f.passive / f.expenses * 100))) : 0;
+    h += `<div class="fsRow exitRate" title="被动收入 ${money(f.passive)} ÷ 出圈所需收入（总支出）${money(f.expenses)}"><span class="n"><b>被动收入完成率</b></span><span class="v num ${rate >= 100 ? "pos" : "gold"}">${rate}%<span class="exitBar" aria-hidden="true"><span style="width:${rate}%"></span></span></span></div>`;
     h += `<div class="tiny">可借额度 ${money(Math.max(0, f.bankRoom))}（上限 ${money(f.bankMax)}） · 距出圈还差 ${money(Math.max(0, f.expenses - f.passive))}/月</div>`;
   }
   return h;
@@ -2274,14 +2423,17 @@ function fsHTML(p){
 function assetsHTML(p, editable){
   let h = "";
   const canOp = editable;
-  if (p.status === "fast"){
+  if (isFastLane(p)){
+    const ftRate = p.ftTarget > 0 ? Math.min(100, Math.max(0, Math.round(p.ftIncome / p.ftTarget * 100))) : 0;
     h += `<div class="assetHead"><b>快车道产业</b></div>`;
     if (!p.ftAssets.length) h += `<div class="tiny">还没有产业，落在「业」字格可以收购。</div>`;
     p.ftAssets.forEach(a => {
-      h += `<div class="assetRow"><span class="n">${esc(a.name)}</span><span class="m num">+${money(a.cf)}/月</span><span class="act"></span></div>`;
+      const roiTxt = a.cost > 0 ? " · 月回报 " + (a.cf / a.cost * 100).toFixed(1) + "%" : "";
+      h += `<div class="assetRow"><span class="n">${esc(a.name)}</span><span class="m num">+${money(a.cf)}/月${roiTxt}</span><span class="act"></span></div>`;
     });
     h += `<div class="assetHead"><b>目标</b></div>`;
     h += `<div class="assetRow"><span class="n">现金流日收入</span><span class="m num">${money(p.ftIncome)} / ${money(p.ftTarget)}</span></div>`;
+    h += `<div class="assetRow"><span class="n">完成进度</span><span class="m num">${ftRate}%</span></div>`;
     h += `<div class="assetRow"><span class="n">梦想</span><span class="m num">${esc(p.dream ? p.dream.name : "—")} · ${money(p.dream ? p.dream.price : 0)}</span></div>`;
     return h;
   }
@@ -2290,15 +2442,19 @@ function assetsHTML(p, editable){
   else h += `<div class="assetHead"><b>股票</b></div>`;
   keys.forEach(k => {
     const hk = p.stocks[k], price = U.st.market[k];
-    h += `<div class="assetRow"><span class="n">${STOCK_SYMS[k].name}</span>
-      <span class="m num">${hk.shares}股 · 成本¥${hk.avg} · 现价¥${price} · 区间¥${STOCK_SYMS[k].range[0]}~${STOCK_SYMS[k].range[1]}（${stockPos(price, STOCK_SYMS[k].range)}%）${U.st.rules.dividend && STOCK_SYMS[k].div ? " · 股息" + money(hk.shares * STOCK_SYMS[k].div) + "/月" : ""}</span>
-      <span class="act">${canOp ? `<button class="btn sm" data-act="sellStockHalf" data-arg="${k}">½仓</button><button class="btn sm" data-act="sellStock" data-arg="${k}">全部</button>` : ""}</span></div>`;
+    const gp = hk.avg > 0 ? (price - hk.avg) / hk.avg * 100 : 0;
+    const gpTxt = hk.avg > 0 ? " · " + (gp >= 0 ? "浮盈 +" : "浮亏 −") + Math.abs(gp).toFixed(1) + "%" : "";
+    h += `<div class="assetRow stockRow"><span class="n">${STOCK_SYMS[k].name}</span>
+      <span class="act">${canOp ? `<button class="btn sm" data-act="sellStockHalf" data-arg="${k}">½仓</button><button class="btn sm" data-act="sellStock" data-arg="${k}">全部</button>` : ""}</span>
+      <span class="m num">${hk.shares}股 · 成本¥${hk.avg} · 现价¥${price}${gpTxt} · 区间¥${STOCK_SYMS[k].range[0]}~${STOCK_SYMS[k].range[1]}（${stockPos(price, STOCK_SYMS[k].range)}%）${U.st.rules.dividend && STOCK_SYMS[k].div ? " · 股息" + money(hk.shares * STOCK_SYMS[k].div) + "/月" : ""}</span></div>`;
   });
   if (!p.props.length) h += `<div class="assetRow"><span class="n">资产</span><span class="m">暂无资产</span><span class="act"></span></div>`;
   else h += `<div class="assetHead"><b>资产</b></div>`;
   p.props.forEach(a => {
+    const base = a.down != null ? a.down : a.cost;
+    const roiTxt = a.cf > 0 && base > 0 ? " · 月回报 " + (a.cf / base * 100).toFixed(1) + "%" : "";
     h += `<div class="assetRow"><span class="n">${esc(a.name)}</span>
-      <span class="m num">现金流 +${money(a.cf)}/月${a.mortgage ? " · 贷款" + money(a.mortgage) : ""}</span>
+      <span class="m num">现金流 +${money(a.cf)}/月${roiTxt}${a.mortgage ? " · 贷款" + money(a.mortgage) : ""}</span>
       <span class="act">${canOp && a.kind !== "equity" ? `<button class="btn sm" data-act="sellProp" data-arg="${a.id}">五折急售</button>` : ""}</span></div>`;
   });
   h += `<div class="assetHead"><b>负债</b></div>`;
@@ -2306,18 +2462,18 @@ function assetsHTML(p, editable){
   const li = [["housing", c.housing], ["car", c.car], ["card", c.card], ["retail", c.retail], ["school", c.school]].filter(x => x[1].balance > 0);
   if (!li.length && !p.loans.length) h += `<div class="tiny">无负债，很自律！</div>`;
   li.forEach(([key, x]) => {
-    h += `<div class="assetRow"><span class="n">${x.label}</span><span class="m num">欠 ${money(x.balance)} · 月供 ${money(x.payment)}</span><span class="act">${canOp ? `<button class="btn sm" data-act="repayDebt" data-arg="${key}" ${p.cash >= x.balance ? "" : "disabled"}>提前还清</button>` : ""}</span></div>`;
+    h += `<div class="assetRow"><span class="n">${x.label}</span><span class="m num" title="月供 ÷ 欠款余额（不是利率）= ${money(x.payment)} ÷ ${money(x.balance)}">欠 ${money(x.balance)} · 月供 ${money(x.payment)} · 月供占欠款 ${(x.payment / x.balance * 100).toFixed(2)}%</span><span class="act">${canOp ? `<button class="btn sm" data-act="repayDebt" data-arg="${key}" ${p.cash >= x.balance ? "" : "disabled"}>提前还清</button>` : ""}</span></div>`;
   });
   if (p.loans.length){
     const loanTotal = p.loans.reduce((s, l) => s + l.bal, 0);
     const loanInt = p.loans.reduce((s, l) => s + l.bal * 0.1, 0);
-    h += `<div class="assetRow"><span class="n">银行贷款 ×${p.loans.length}</span><span class="m num">共欠 ${money(loanTotal)} · 月息 ${money(loanInt)}</span>
+    h += `<div class="assetRow"><span class="n">银行贷款 ×${p.loans.length}</span><span class="m num">共欠 ${money(loanTotal)} · 月息 ${money(loanInt)}（${loanTotal > 0 ? Math.round(loanInt / loanTotal * 100) : 10}%/月）</span>
       <span class="act">${canOp ? `<button class="btn sm" data-act="repayOpen">还款</button>` : ""}</span></div>`;
   }
   if (p.peerDebts && p.peerDebts.length){
     p.peerDebts.forEach((d, di) => {
       const lender = U.st.players[d.lender];
-      h += `<div class="assetRow"><span class="n">欠 ${esc(lender ? lender.name : "朋友")} 民间借款</span><span class="m num">${money(d.bal)} · 月息 ${money(d.bal * d.rate)}</span>
+      h += `<div class="assetRow"><span class="n">欠 ${esc(lender ? lender.name : "朋友")} 民间借款</span><span class="m num">${money(d.bal)} · 月息 ${money(d.bal * d.rate)}（${Math.round(d.rate * 100)}%/月）</span>
         <span class="act">${canOp ? `<button class="btn sm" data-act="peerRepay" data-arg="${di}">还清</button>` : ""}</span></div>`;
     });
   }
@@ -2327,7 +2483,7 @@ function assetsHTML(p, editable){
     recv.forEach(q => {
       (q.peerDebts || []).forEach((d, di) => {
         if (d.lender !== p.i) return;
-        h += `<div class="assetRow"><span class="n">借给 ${esc(q.name)}</span><span class="m num">${money(d.bal)} · 月息 ${money(d.bal * d.rate)}</span><span class="act">${canOp ? `<button class="btn sm" data-act="peerCollect" data-arg="${q.i}:${di}">催收</button>` : ""}</span></div>`;
+        h += `<div class="assetRow"><span class="n">借给 ${esc(q.name)}</span><span class="m num">${money(d.bal)} · 月息 ${money(d.bal * d.rate)}（${Math.round(d.rate * 100)}%/月）</span><span class="act">${canOp ? `<button class="btn sm" data-act="peerCollect" data-arg="${q.i}:${di}">催收</button>` : ""}</span></div>`;
       });
     });
   }
@@ -2350,8 +2506,8 @@ function renderSide(){
   else h = logHTML();
   const wide = window.innerWidth >= 1250;
   const wideH = wide
-    ? '<div class="secTitle">财务报表</div>' + fsHTML(p)
-      + '<hr class="sep"><div class="secTitle">资产 / 负债</div>' + assetsHTML(p, canOperate())
+    ? '<div class="wideGrid"><div class="wideCol"><div class="secTitle">财务报表</div>' + fsHTML(p) + '</div>'
+      + '<div class="wideCol"><div class="secTitle">资产 / 负债</div>' + assetsHTML(p, canOperate()) + '</div></div>'
       + '<hr class="sep"><div class="secTitle">牌局日志</div>' + logHTML(3)
       + '<div class="tiny" style="text-align:right;margin-top:2px"><button class="btn sm" data-act="showLog">全部日志</button></div>'
     : "";
@@ -2601,6 +2757,7 @@ function renderAction(){
       body = `<div class="cardbox"><h4>${esc(sq.name)}</h4><p class="desc">${esc(sq.desc || "")}</p>
         <table class="dealtable"><tr><td>收购价</td><td><b>${money(sq.cost)}</b></td></tr>
         <tr><td>现金流日收入</td><td class="pos">+${money(sq.cf)}</td></tr>
+        <tr><td>月回报率</td><td>${sq.cost > 0 ? (sq.cf / sq.cost * 100).toFixed(1) + "%（对收购价）" : "—"}</td></tr>
         <tr><td>我的现金</td><td>${money(p.cash)}</td></tr></table></div>`;
       foot = `<button class="btn primary" data-act="ftBuy" ${p.cash < sq.cost ? "disabled" : ""}>买下<span class="kbd">B</span></button>
               <button class="btn" data-act="skipPend">跳过<span class="kbd">P</span></button>`;
@@ -2741,23 +2898,25 @@ function rulesModal(){
   ];
   showModal("玩法与快捷键", `
     <div class="rulesSec"><b>目标</b><p>让「被动收入 ≥ 总支出」跳出老鼠赛跑；走上快车道后，买下梦想或让现金流日收入再涨 ¥50,000 即获胜。开启「最后存活者获胜」时，其他玩家全部破产也可直接获胜（默认关闭）。</p></div>
-    <div class="rulesSec"><b>节奏</b><p>每次经过或停在「发薪日」格，领取一次月现金流（经过一次发薪日 = 过了一个月，不是每回合都发钱；被动收入已含在内）；机会格抽牌买入资产；剁手格付账单；慈善格可捐 10% 收入换 3 回合双骰；添丁增加支出；裁员付一个月支出并休整 1 回合。开局勾选「快速模式」：起始现金 = 月薪，且每回合掷 2 枚骰子。只剩你一名玩家时会「独自冲刺」：每回合可掷 2 枚骰子。</p></div>
+    <div class="rulesSec"><b>节奏</b><p>每次经过或停在「发薪日」格，领取一次月现金流（经过一次发薪日 = 过了一个月，不是每回合都发钱；被动收入已含在内）；机会格抽牌买入资产；剁手格付账单；慈善格可捐 10% 收入换 3 回合双骰；添丁增加支出；裁员付一个月支出并休整 1 回合。开局勾选「快速模式」：每回合可掷 2 枚骰子，但剁手开销 ×2.5（起始现金同普通 ¥2,000）。只剩你一名玩家时会「独自冲刺」：每回合可掷 2 枚骰子。</p></div>
     <div class="rulesSec"><b>交易</b><p>银行借款额度 = 月现金流×10，月息 10%。现金不够时可以贷款凑首付。房产可五折急售（贷款一笔勾销）；股票可随时按市价卖出，市价在每个发薪日漂移，市场风云卡会大幅改变行情。房贷、车贷、信用卡等固定负债可按余额提前结清，月供随之清零。买入时现金不足会自动向银行借缺口（月息 10%），卡片下方「买入测算」会显示借款额、每月利息与买入后的现金流。</p></div>
     <div class="rulesSec"><b>丰富模式开关</b><p>开始页「丰富模式」可单独开关：分红股（大唐银行每股每月 ¥0.03，计入被动收入）、保险（每月 5% 收入，被裁员免罚）、时代背景（5 种全局修正随机）、机会转让（房产生意可按 10% 首付转让费转给他人）、玩家借贷（月息 3%）。全部关闭就是简洁模式。</p></div>
     <div class="keysGrid">${keys.map(k => `<kbd>${k[0]}</kbd><span>${k[1]}</span>`).join("")}</div>`,
     [{t:"开始玩", act:"closeM", primary:true}], true);
 }
+function isFastLane(q){ return q.status === "fast" || (q.status === "won" && q.ftIncome > 0); }
+function shownPassive(q){
+  return isFastLane(q) ? q.ftIncome : E.fin(q).passive;
+}
 function gameOverModal(){
   const st = U.st;
   const score = q => (q.status === "won" ? 4 : q.status === "fast" ? 3 : q.status === "play" ? 2 : 1) * 1e12
-    + (q.status === "fast" ? q.ftIncome : E.fin(q).passive) * 1e4 + q.cash;
+    + shownPassive(q) * 1e4 + q.cash;
   const ranks = [...st.players].sort((a, b) => score(b) - score(a));
   const rows = ranks.map((q, i) => {
-    const f = E.fin(q);
-    const passive = q.status === "fast" ? q.ftIncome : f.passive;
+    const passive = shownPassive(q);
     const s = q.status === "won" ? "达成梦想" : q.status === "fast" ? "快车道" : q.status === "lost" ? "破产" : "鼠道";
-    return `<div class="rankRow"><span class="rk num">${i + 1}</span><span class="nm" style="color:${q.color}">${esc(q.name)}</span>
-      <span class="m">${s}</span><span class="m num">现金 ${money(q.cash)}</span><span class="m num">被动 ${money(passive)}/月</span></div>`;
+    return `<tr><td class="rk num">${i + 1}</td><td class="nm" style="color:${q.color}">${esc(q.name)}</td><td class="m">${s}</td><td class="num">${money(q.cash)}</td><td class="num">${money(passive)}</td></tr>`;
   }).join("");
   recordResult();
   const w = st.players[st.winner];
@@ -2767,7 +2926,8 @@ function gameOverModal(){
     : st.winReason === "income" ? "现金流自由达成！"
     : (w.dream ? "「" + w.dream.name + "」达成！" : "现金流自由达成！");
   showModal(overTitle,
-    `<p class="desc" style="margin-bottom:10px">历时 ${st.round} 轮。 被动收入、现金流与运气，共同写下了这个结局。</p>` + rows,
+    `<p class="desc" style="margin-bottom:10px">历时 ${st.round} 轮。 被动收入、现金流与运气，共同写下了这个结局。</p>`
+    + '<div class="rankWrap"><table class="rankTable"><thead><tr><th class="rk">#</th><th>玩家</th><th>状态</th><th class="num">现金</th><th class="num">被动 / 月</th></tr></thead><tbody>' + rows + '</tbody></table></div>',
     [{t:"再来一局（同配置）", act:"restart", primary:true}, {t:"返回主页", act:"home"}], false);
 }
 function sellStockModal(sym){
@@ -2805,7 +2965,7 @@ async function handleAct(act, arg){
   const p = cur();
   const humanTurn = !p.ai && !U.busy;
   switch (act){
-    case "viewP": U.view = +arg; renderSide(); return;
+    case "viewP": U.view = +arg; renderSide(); renderKpi(U.st.players[U.view]); syncPlayerView(); return;
     case "tab": U.tab = arg; renderSide(); return;
     case "boardToggle": U.board = U.board === "auto" ? "rat" : U.board === "rat" ? "ft" : "auto"; placeTokens(); renderAction(); return;
     case "sound": U.sound = !U.sound; renderAll(); return;
@@ -3030,7 +3190,8 @@ async function handleAct(act, arg){
 function saveGame(){
   if (!U.st) return;
   try {
-    const copy = JSON.parse(JSON.stringify(U.st));
+    // _st 是 player→整局的循环引用（E.bind 挂的），序列化时剔除；否则 stringify 必抛错，存档被下方 catch 静默吞掉
+    const copy = JSON.parse(JSON.stringify(U.st, (k, v) => k === "_st" ? undefined : v));
     ["_needMove", "_needResolve", "_aiRepay", "_post", "_lastRoll"].forEach(k => delete copy[k]);
     localStorage.setItem(SAVE_KEY, JSON.stringify(copy));
   } catch (e) { /* 隐私模式等场景忽略 */ }
@@ -3051,6 +3212,17 @@ function continueGame(){
   const s = loadSaved();
   if (!s) return;
   U.st = migrateSave(s);
+  // 读档后恢复座位与规则选项，保证结算后的「再来一局（同配置）」真的是同一配置
+  if (Array.isArray(U.st.players) && U.st.players.length){
+    U.seats = U.st.players.map(p => ({ kind: p.ai ? "ai" : "human", name: p.name, style: p.style,
+      career: p.career && p.career.id, dream: p.dream && p.dream.id }));
+    if (typeof renderSeats === "function") renderSeats();
+  }
+  const rr = U.st.rules || {};
+  const setOpt = (id, v) => { const el = $(id); if (el) el.checked = !!v; };
+  setOpt("#optQuick", rr.quickStart); setOpt("#optLastStand", rr.lastStanding);
+  setOpt("#optDividend", rr.dividend); setOpt("#optInsurance", rr.insurance);
+  setOpt("#optEra", rr.era); setOpt("#optTransfer", rr.transfer); setOpt("#optLoan", rr.peerLoan);
   E.bind(U.st);
   U.view = 0; U.board = "auto";
   buildBoards(); showScreen("game"); renderAll();
@@ -3159,7 +3331,7 @@ showScreen("start");
 let _resizeTimer = null;
 window.addEventListener("resize", () => {
   clearTimeout(_resizeTimer);
-  _resizeTimer = setTimeout(() => { if (U.st){ syncMobileMetrics(); renderSide(); renderKpi(cur()); } }, 150);
+  _resizeTimer = setTimeout(() => { if (U.st){ syncMobileMetrics(); renderAll(); } }, 150);
 });
 if (typeof ResizeObserver !== "undefined"){
   try {
