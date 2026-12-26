@@ -2319,9 +2319,11 @@ async function aiStep(act){
   const st = U.st;
   if (act.type === "roll"){
     const steps = AI.exec(st, act);
+    st._needMove = null; // 本函数接下来手动走格，避免 nextAction 把同一份步数再返回一次
     await diceAnim(act.count || 1, steps);
     await walkAnim(steps);
     AI.exec(st, {type:"move", steps});
+    st._needResolve = null; // 下面手动 resolve，避免 nextAction 再结算一次落格
     await sleep(U.fast ? 120 : 450);
     AI.exec(st, {type:"resolve"});
     U.diceShown = null;
@@ -2360,9 +2362,11 @@ async function humanRoll(count){
   U.busy = true; renderAll();
   const act = {type:"roll", count};
   const steps = AI.exec(st, act);
+  st._needMove = null; // 本函数接下来手动走格，避免 nextAction 把同一份步数再返回一次
   await diceAnim(count, steps);
   await walkAnim(steps);
   AI.exec(st, {type:"move", steps});
+  st._needResolve = null; // 下面手动 resolve，避免 nextAction 再结算一次落格
   await sleep(U.fast ? 120 : 450);
   AI.exec(st, {type:"resolve"});
   U.diceShown = null;
