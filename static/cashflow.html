@@ -31,6 +31,8 @@
   --amber-soft:#f7eeda;
   --blue:#38699e;
   --blue-soft:#e6eef6;
+  --cash:#0b6e58;
+  --cash-soft:#e2f2ec;
   --violet:#7a5aa8;
   --violet-soft:#efe9f7;
   --gold:#b98a1d;
@@ -342,7 +344,8 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
   animation:cardin .25s ease;
 }
 .modal header{padding:14px 18px 10px;font-size:16px;font-weight:800;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.modal .mbody{padding:14px 18px;overflow:auto;font-size:14px}
+.modal .mbody{padding:14px 18px;overflow:auto;font-size:14px;flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mScrollHint{display:none;align-self:center;margin-right:auto;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:700;white-space:nowrap}
 .modal footer{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;background:var(--panel-2)}
 .rulesSec{margin-bottom:12px}
 .rulesSec b{display:block;margin-bottom:3px}
@@ -449,6 +452,60 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
   .rankTable .m{font-size:11px}
 }
 
+/* v1.46 失败复盘 · 财富观念提示 */
+.failGuide{margin-top:14px;padding:12px 14px;border:1px solid #cfe6da;border-radius:12px;background:var(--acc-soft);text-align:left}
+.failGuide h4{font-size:14px;color:var(--acc-deep);margin-bottom:5px}
+.failGuide .fgLead{font-size:12.5px;line-height:1.6;color:var(--ink);margin-bottom:6px}
+.failGuide ol{margin:0;padding-left:1.35em}
+.failGuide li{font-size:12.5px;line-height:1.55;color:var(--ink-2);margin:3px 0}
+.failGuide li b{color:var(--ink)}
+.failGuide .fgFoot{margin-top:8px;padding-top:6px;border-top:1px dashed #b9d9c8;font-size:12px;font-weight:700;color:var(--acc-deep)}
+
+/* v1.47 胜利后的现实提醒 */
+.realityNote{margin-top:14px;padding:12px 14px;border:1px solid #ecd9a0;border-radius:12px;background:#fff8e6;text-align:left}
+.realityNote h4{font-size:14px;color:#8a6416;margin-bottom:5px}
+.realityNote .rnLead{font-size:12.5px;line-height:1.6;color:var(--ink);margin-bottom:6px}
+.realityNote ul{margin:0;padding-left:1.35em}
+.realityNote li{font-size:12.5px;line-height:1.55;color:var(--ink-2);margin:3px 0}
+.realityNote li b{color:var(--ink)}
+.realityNote .rnFoot{margin-top:8px;padding-top:6px;border-top:1px dashed #e2cd96;font-size:12px;font-weight:700;color:#8a6416}
+
+/* v1.51 进入快车道的过渡说明 */
+.fastIntro{font-size:13px;line-height:1.65}
+.fastIntro .fiLead{font-size:14px;color:var(--ink);margin-bottom:7px}
+.fastIntro .fiEq{display:flex;align-items:stretch;gap:8px;margin:7px 0 8px}
+.fastIntro .fiFig{flex:1;min-width:0;padding:7px 4px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);text-align:center}
+.fastIntro .fiFig span{display:block;font-size:11px;color:var(--ink-2)}
+.fastIntro .fiFig b{display:block;margin-top:2px;font-size:17px;white-space:nowrap}
+.fastIntro .fiFig.fiP b{color:#8a6416}
+.fastIntro .fiSign{align-self:center;font-size:22px;font-weight:800;color:var(--acc-deep)}
+.fastIntro .fiWhy{font-size:12.5px;color:var(--ink-2);margin-bottom:10px}
+.fastIntro .fiWhy b{color:var(--acc-deep)}
+.fastIntro .fiWhat{border:1px solid var(--line);border-radius:10px;background:var(--panel-2);padding:10px 12px;margin-bottom:10px}
+.fastIntro .fiWhat h4{font-size:13.5px;color:var(--acc-deep);margin-bottom:5px}
+.fastIntro .fiWhat ul{margin:0;padding-left:1.25em}
+.fastIntro .fiWhat li{font-size:12.5px;color:var(--ink-2);margin:3px 0}
+.fastIntro .fiWhat li b{color:var(--ink)}
+.fastIntro .fiAfter{padding:8px 10px;border-radius:8px;background:var(--acc-soft);color:var(--acc-deep);font-size:12.5px}
+.fastIntro .fiAfter b{font-weight:800}
+
+/* v1.52 开局简介：背景 + 目标（首次附 30 秒上手） */
+.openingIntro{font-size:13px;line-height:1.65}
+.openingIntro .oiStory{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.openingIntro .oiStory h4,.openingIntro .oiGoal h4{font-size:13.5px;color:var(--acc-deep);margin-bottom:4px}
+.openingIntro .oiStory p{font-size:12.5px;color:var(--ink-2);margin:3px 0}
+.openingIntro .oiStory b{color:var(--ink)}
+.openingIntro .oiGoal{padding:10px 12px;border-radius:10px;background:var(--acc-soft);margin-bottom:10px}
+.openingIntro .oiGoal ol{margin:0;padding-left:1.3em}
+.openingIntro .oiGoal li{font-size:12.5px;color:var(--ink-2);margin:3px 0}
+.openingIntro .oiGoal li b{color:var(--ink)}
+.openingIntro .oiStart{font-size:12.5px;color:var(--ink-2);padding:8px 10px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:6px}
+.openingIntro .oiStart b{color:var(--blue)}
+.openingIntro .oiMore{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.openingIntro .oiMore h4{font-size:13.5px;color:var(--acc-deep);margin-bottom:8px}
+.openingIntro .oiMore .rulesSec{margin-bottom:8px}
+.openingIntro .oiMore .rulesSec p{font-size:12.5px}
+
 .centerPlate{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   pointer-events:none;z-index:1;color:var(--ink-3);
@@ -469,6 +526,31 @@ hr.sep{border:none;border-top:1px dashed var(--line-2);margin:10px 0}
 .kpiBar .ki .lb{font-size:11.5px;color:var(--ink-3)}
 .kpiBar .ki b{font-size:13.5px;color:var(--ink);font-variant-numeric:tabular-nums}
 .kpiBar .era{margin-left:auto;color:var(--acc-deep);font-weight:700;font-size:12px}
+/* v1.48 关键字段专属色：现金流=蓝，被动收入=金（背景用同色系浅底） */
+.kpiBar .ki.k-cf{background:var(--blue-soft);border-radius:6px;box-shadow:0 0 0 3px var(--blue-soft)}
+.kpiBar .ki.k-cf .lb{color:var(--blue);font-weight:800}
+.kpiBar .ki.k-cf b{color:var(--blue)}
+.kpiBar .ki.k-cf b.negv{color:var(--neg)}
+.kpiBar .ki.k-cash{background:var(--cash-soft);border-radius:6px;box-shadow:0 0 0 3px var(--cash-soft)}
+.kpiBar .ki.k-cash .lb{color:var(--cash);font-weight:800}
+.kpiBar .ki.k-cash b{color:var(--cash)}
+.kpiBar .ki.k-passive{background:#fbf1d7;border-radius:6px;box-shadow:0 0 0 3px #fbf1d7}
+.kpiBar .ki.k-passive .lb{color:#8a6416;font-weight:800}
+.kpiBar .ki.k-passive b{color:#8a6416}
+.fsRow.key-cf{background:var(--blue-soft);border-radius:6px;box-shadow:0 0 0 3px var(--blue-soft)}
+.fsRow.key-cf .n,.fsRow.key-cf .v{color:var(--blue)}
+.fsRow.key-cf .v.negv{color:var(--neg)}
+.fsRow.key-passive{background:#fbf1d7;border-radius:6px;box-shadow:0 0 0 3px #fbf1d7}
+.fsRow.key-passive .n,.fsRow.key-passive .v{color:#8a6416}
+.fsRow.payday{border-top-color:var(--blue)}
+.ptable th.col-cf{color:var(--blue)}
+.ptable th.col-cash{color:var(--cash)}
+.ptable th.col-passive{color:#8a6416}
+.ptable td.col-cf{color:var(--blue);font-weight:600}
+.ptable td.col-cf.negv{color:var(--neg)}
+.ptable td.col-cash{color:var(--cash);font-weight:600}
+.ptable td.col-passive{color:#8a6416;font-weight:600}
+.cashv{color:var(--cash);font-weight:800}
 /* v1.36：移动端 KPI 对齐网格（放在全局 .kpiBar 之后才覆盖得了 flex） */
 @media (max-width:1099px){
   .kpiBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px;padding:4px 12px 4px;align-items:baseline}
@@ -1322,6 +1404,7 @@ const E = (() => {
       }
     }
     p.props = []; p.stocks = {}; p.loans = []; p.peerDebts = []; p.status = "fast"; p.pos = 0; p.skip = 0;
+    if (!p.ai) p._fastIntro = { passive: f.passive, expenses: f.expenses, cashBonus: bonus + Math.round(stockCash), ftIncome: p.ftIncome, ftTarget: p.ftTarget };
     log(st, p, "被动收入 " + fmt(f.passive) + " ≥ 总支出 " + fmt(f.expenses) + "，跳出老鼠赛跑！"
       + "资产打包交给家族办公室，获得现金 " + fmt(bonus) + "，快车道现金流日收入 " + fmt(p.ftIncome) + "/月", "good");
     st.pending = null;
@@ -1963,8 +2046,20 @@ const sfx = {
   coin(){ tone(880, .09, "sine", .07); tone(1320, .12, "sine", .06, .08); },
   bad(){ tone(220, .25, "sawtooth", .06); },
   good(){ tone(523, .1, "sine", .07); tone(659, .1, "sine", .07, .1); tone(784, .16, "sine", .07, .2); },
+  cfUp(){ [659, 880, 1109, 1319].forEach((f, i) => tone(f, .11, "sine", .065, i * .075)); },
+  cfDown(){ tone(392, .16, "triangle", .06); tone(311, .18, "triangle", .055, .12); tone(233, .28, "sawtooth", .045, .25); },
   win(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, "sine", .08, i * .16)); },
 };
+function cashflowMeter(p){
+  return isFastLane(p) ? (p.ftIncome || 0) : E.fin(p).payday;
+}
+function cashflowDecisionSfx(p, before){
+  if (!p || p.ai) return 0;
+  const delta = cashflowMeter(p) - before;
+  if (delta > 0.005) sfx.cfUp();
+  else if (delta < -0.005) sfx.cfDown();
+  return delta;
+}
 
 let toastTimer = null;
 function toast(msg){
@@ -2074,17 +2169,42 @@ function startGame(){
   runLoop();
   maybeOnboard();
 }
-function maybeOnboard(){
-  try {
-    if (!U.seats || !U.seats.some(s => s.kind === "human")) return;
-    if (localStorage.getItem("cfcn_onboard_v1")) return;
-    localStorage.setItem("cfcn_onboard_v1", "1");
-    showModal("30 秒上手 · 人生现金流", `
+function openingIntroHTML(){
+  const st = U.st;
+  const me = st && st.players.find(q => !q.ai);
+  const career = me && me.career ? me.career.name : "普通玩家";
+  const dream = me && me.dream ? me.dream.name : "";
+  const lastStand = st && st.rules && st.rules.lastStanding
+    ? '<p class="tiny">本局开启了「最后存活者」：其他玩家全部破产也可直接获胜。</p>' : "";
+  return `<div class="openingIntro">
+    <div class="oiStory">
+      <h4>故事背景</h4>
+      <p>你是一名<b>${esc(career)}</b>，带着一份工资、一张每月要付的账单${dream ? `，还有梦想「${esc(dream)}」` : "，还有一个梦想"}，和几位对手一起走进 24 格的「老鼠赛跑」。</p>
+      <p>发薪日会给你发工资；可是一次裁员、一场意外或一次剁手，又会把钱拿走。<b>只靠工资，手停口停。</b>真正的出口是：用结余买下能产生现金流的资产，让钱开始替你工作。</p>
+    </div>
+    <div class="oiGoal">
+      <h4>你的目标</h4>
+      <ol>
+        <li><b>先出圈：</b>让「被动收入」≥「总支出」，跳出老鼠赛跑，进入快车道。</li>
+        <li><b>再获胜：</b>在快车道走到「梦想」格、付清梦想全价，或让「现金流日收入」达到目标。</li>
+      </ol>
+      ${lastStand}
+    </div>
+    <p class="oiStart"><b>第一步：</b>点「掷骰子」；落在「机会」格就抽牌，买下能让月现金流增加的资产，让钱开始为你工作。</p>
+    <div class="oiMore">
+      <h4>30 秒上手</h4>
       <div class="rulesSec"><b>1 · 先看目标</b><p>让「被动收入」≥「总支出」就能跳出老鼠赛跑，进入快车道。右侧「财务报表」随时能看这两项。</p></div>
       <div class="rulesSec"><b>2 · 掷骰子</b><p>点「掷骰子」或按空格。落在「机」格会抽机会牌：选「小机会」或「大机会」，再决定买入或放弃。</p></div>
       <div class="rulesSec"><b>3 · 算一笔账</b><p>卡片上的「月回报率」= 月现金流 ÷ 首付，通常 ≥3% 就值得考虑；现金不够可以「借款」（额度 = 月现金流 ×10，月息 10%）。</p></div>
-      <div class="rulesSec"><b>4 · 别忘记</b><p>捐 10% 收入做慈善，可换 3 回合掷 2 枚骰子；剁手格会扣钱，裁员要付一个月支出。</p></div>`,
-      [{t:"开始！", act:"closeM", primary:true}], true);
+      <div class="rulesSec"><b>4 · 别忘记</b><p>捐 10% 收入做慈善，可换 3 回合掷 2 枚骰子；剁手格会扣钱，裁员要付一个月支出。</p></div>
+    </div>
+  </div>`;
+}
+function maybeOnboard(){
+  try {
+    if (!U.seats || !U.seats.some(s => s.kind === "human")) return;
+    localStorage.setItem("cfcn_onboard_v1", "1");
+    showModal("开局简介 · 人生现金流", openingIntroHTML(), [{t:"开始这一局", act:"closeM", primary:true}], true);
   } catch (e) {}
 }
 
@@ -2283,16 +2403,16 @@ function renderKpi(p){
   const f = E.fin(p);
   const exitRate = f.expenses > 0 ? Math.min(100, Math.max(0, Math.round(f.passive / f.expenses * 100))) : 0;
   const ftRate = p.ftTarget > 0 ? Math.min(100, Math.max(0, Math.round(p.ftIncome / p.ftTarget * 100))) : 0;
-  const ki = (lb, v, cls) => `<span class="ki"><span class="lb">${lb}</span><b class="${cls || ""}">${v}</b></span>`;
+  const ki = (lb, v, cls, keyCls) => `<span class="ki${keyCls ? " " + keyCls : ""}"><span class="lb">${lb}</span><b class="${cls || ""}">${v}</b></span>`;
   let h = "";
   if (isFastLane(p)){
-    h += ki("现金", money(p.cash));
-    h += ki("现金流日收入", money(p.ftIncome), "pos");
+    h += ki("现金", money(p.cash), "", "k-cash");
+    h += ki("现金流日收入", money(p.ftIncome), "pos", "k-cf");
     h += ki("目标进度", ftRate + "%", "gold");
   } else {
-    h += ki("现金", money(p.cash));
-    h += ki("月现金流", money(f.payday), f.payday >= 0 ? "pos" : "negv");
-    h += ki("被动收入", money(f.passive), "gold");
+    h += ki("现金", money(p.cash), "", "k-cash");
+    h += ki("月现金流", money(f.payday), f.payday >= 0 ? "pos" : "negv", "k-cf");
+    h += ki("被动收入", money(f.passive), "gold", "k-passive");
     h += ki("总支出", money(f.expenses));
     h += ki("被动完成率", exitRate + "%", "gold");
     h += ki("距出圈还差", money(Math.max(0, f.expenses - f.passive)));
@@ -2321,7 +2441,7 @@ function renderAll(){
   if (window.innerWidth >= 1250){
     // v1.35 宽屏：玩家列表改表格，避免 chips 在收窄后的棋盘列（480~620px）里溢出/被遮
     strip.classList.add("is-table");
-    strip.innerHTML = `<table class="ptable"><thead><tr><th>玩家</th><th>状态</th><th class="num">现金</th><th class="num">被动 / 月</th><th class="num">月现金流</th></tr></thead><tbody>`
+    strip.innerHTML = `<table class="ptable"><thead><tr><th>玩家</th><th>状态</th><th class="num col-cash">现金</th><th class="num col-passive">被动 / 月</th><th class="num col-cf">月现金流</th></tr></thead><tbody>`
       + st.players.map(q => {
         const passive = shownPassive(q);
         const f = E.fin(q);
@@ -2330,9 +2450,9 @@ function renderAll(){
         return `<tr class="pRow${q.i === st.turn ? " active" : ""}" data-act="viewP" data-arg="${q.i}" title="点击查看 ${esc(q.name)} 的报表">
           <td class="pn"><span class="dot" style="background:${q.color}"></span><b>${esc(q.name)}</b>${q.ai ? `<span class="badge">${STYLE_NAME[q.style] || "AI"}</span>` : ""}${q.i === st.turn ? '<span class="pturn">轮到</span>' : ""}</td>
           <td><span class="pst ${stCls}">${stTxt}</span></td>
-          <td class="num">${money(q.cash)}</td>
-          <td class="num">${money(passive)}</td>
-          <td class="num ${q.status === "play" && f.payday < 0 ? "negv" : ""}">${q.status === "play" ? money(f.payday) : "—"}</td>
+          <td class="num col-cash">${money(q.cash)}</td>
+          <td class="num col-passive">${money(passive)}</td>
+          <td class="num col-cf ${q.status === "play" && f.payday < 0 ? "negv" : ""}">${q.status === "play" ? money(f.payday) : "—"}</td>
         </tr>`;
       }).join("") + `</tbody></table>`;
   } else {
@@ -2345,7 +2465,7 @@ function renderAll(){
       return `<button class="pchip ${q.i === st.turn ? "active" : ""}" data-act="viewP" data-arg="${q.i}">
         <span class="dot" style="background:${q.color}"></span>
         <span class="nm">${esc(q.name)}</span>${badge}${stc}
-        <span class="info num">现金 ${money(q.cash)} · 被动 ${money(passive)}/月</span>
+        <span class="info num"><span class="cashv">现金 ${money(q.cash)}</span> · 被动 ${money(passive)}/月</span>
       </button>`;
     }).join("");
   }
@@ -2370,19 +2490,20 @@ function renderAll(){
   dockMain.innerHTML = label + (human && !U.busy ? '<span class="kbd">Space</span>' : "");
   dockMain.disabled = !human || U.busy || st.over;
   dockEnd.style.display = human && st.phase === "post" && !st.pending ? "" : "none";
+  maybeFastIntro();
 }
 
 /* ---------- 侧栏：报表 / 资产 / 日志 ---------- */
 function fsHTML(p){
   const f = E.fin(p);
   const c = p.career;
-  const row = (n, v, cls) => `<div class="fsRow"><span class="n">${n}</span><span class="v num ${cls || ""}">${v}</span></div>`;
+  const row = (n, v, cls, rowCls) => `<div class="fsRow${rowCls ? " " + rowCls : ""}"><span class="n">${n}</span><span class="v num ${cls || ""}">${v}</span></div>`;
   let h = "";
   if (U.st.era) h += `<div class="tipBox" style="margin:0 0 8px"><b>时代背景 · ${esc(U.st.era.name)}</b>：${esc(U.st.era.desc)}</div>`;
   h += '<div class="fsGrid"><div class="fsCol">';
   h += `<div class="fsTitle">收入（每月）</div>`;
   h += row("工资 · " + c.name, money(f.salary));
-  h += row("被动收入（资产）", money(f.passive), "gold");
+  h += row("被动收入（资产）", money(f.passive), "gold", "key-passive");
   if (f.divIncome) h += row("　其中：股票股息", money(f.divIncome), "gold");
   if (f.peerIn) h += row("　其中：放贷利息", money(f.peerIn), "gold");
   h += row("总收入", money(f.income), "pos");
@@ -2401,11 +2522,11 @@ function fsHTML(p){
   if (f.peerOut) h += row("民间借贷利息", money(f.peerOut), "negv");
   h += row("总支出", money(f.expenses), "negv");
   h += '</div></div>';
-  h += `<div class="fsRow payday" title="每次经过或停在「发薪日」格领取一次（经过一次 = 过了一个月）"><span class="n"><b>月现金流</b></span><span class="v num ${f.payday >= 0 ? "pos" : "negv"}">${money(f.payday)}</span></div>`;
+  h += `<div class="fsRow payday key-cf" title="每次经过或停在「发薪日」格领取一次（经过一次 = 过了一个月）"><span class="n"><b>月现金流</b></span><span class="v num ${f.payday >= 0 ? "pos" : "negv"}">${money(f.payday)}</span></div>`;
   if (isFastLane(p)){
     h += `<div class="tiny">银行可借额度 ${money(Math.max(0, f.bankRoom))}（上限 ${money(f.bankMax)}）</div>`;
     h += `<hr class="sep"><div class="fsTitle">快车道</div>`;
-    h += row("现金流日收入", money(p.ftIncome), "pos");
+    h += row("现金流日收入", money(p.ftIncome), "pos", "key-cf");
     h += row("获胜目标", money(p.ftTarget));
     const ftRate = p.ftTarget > 0 ? Math.min(100, Math.max(0, Math.round(p.ftIncome / p.ftTarget * 100))) : 0;
     h += `<div class="fsRow exitRate" title="现金流日收入 ${money(p.ftIncome)} ÷ 获胜目标 ${money(p.ftTarget)}"><span class="n"><b>快车道完成进度</b></span><span class="v num ${ftRate >= 100 ? "pos" : "gold"}">${ftRate}%<span class="exitBar" aria-hidden="true"><span style="width:${ftRate}%"></span></span></span></div>`;
@@ -2779,7 +2900,7 @@ function renderAction(){
     }
   } else if (st.phase === "pre"){
     title = "轮到你了 · " + p.name;
-    body = `<div class="cardbox"><h4>${esc(p.career.name)} · 现金 ${money(p.cash)}</h4>
+    body = `<div class="cardbox"><h4>${esc(p.career.name)} · <span class="cashv">现金 ${money(p.cash)}</span></h4>
       <p class="desc">月现金流 <b class="${f.payday >= 0 ? "pos" : "negv"}">${money(f.payday)}</b> · 被动收入 ${money(f.passive)}/月
       ${p.status !== "fast" ? ` · 距离跳出还差 ${money(Math.max(0, f.expenses - f.passive))}/月` : ""}</p>
       ${p.status === "play" ? '<p class="tiny">掷骰前可以借款、还款或整理资产。</p>' : '<p class="tiny">快车道：掷骰前进「业」字格收购产业，或奔向梦想格。</p>'}</div>`;
@@ -2825,12 +2946,22 @@ function renderAction(){
 function showModal(title, bodyHTML, buttons, closable){
   $("#mTitle").textContent = title;
   $("#mBody").innerHTML = bodyHTML;
-  $("#mFoot").innerHTML = (buttons || []).map(b =>
+  $("#mFoot").innerHTML = '<span class="mScrollHint" id="mScrollHint">↑ 上滑查看全部</span>' + (buttons || []).map(b =>
     `<button class="btn ${b.primary ? "primary" : ""}" data-act="${b.act}" data-arg="${esc(b.arg || "")}">${b.t}</button>`).join("");
   $("#mClose").style.display = closable ? "" : "none";
   $("#modalRoot").classList.add("show");
+  $("#mBody").scrollTop = 0;
+  syncModalScrollHint();
+  requestAnimationFrame(syncModalScrollHint);
 }
 function hideModal(){ $("#modalRoot").classList.remove("show"); }
+function syncModalScrollHint(){
+  const body = $("#mBody"), hint = $("#mScrollHint");
+  if (!body || !hint) return;
+  const hasMore = body.scrollHeight > body.clientHeight + 1;
+  const atEnd = body.scrollTop + body.clientHeight >= body.scrollHeight - 2;
+  hint.style.display = hasMore && !atEnd ? "inline-flex" : "none";
+}
 function loanModal(){
   const p = cur(), f = E.fin(p);
   const room = Math.max(0, Math.floor(f.bankRoom));
@@ -2905,6 +3036,35 @@ function isFastLane(q){ return q.status === "fast" || (q.status === "won" && q.f
 function shownPassive(q){
   return isFastLane(q) ? q.ftIncome : E.fin(q).passive;
 }
+function failGuideHTML(){
+  return `<section class="failGuide" aria-label="失败复盘：如何赢得这个游戏">
+    <h4>失败复盘 · 正确的财富观念</h4>
+    <p class="fgLead">赢法不是“赚最多现金”，而是让 <b>被动收入 ≥ 总支出</b>。下一局试试这 5 条：</p>
+    <ol>
+      <li><b>盯住目标：</b>先算清「被动收入还差多少 / 月」。房租、生意、股息才是队友，工资只是启动资金。</li>
+      <li><b>先留安全垫：</b>现金留够 3~6 个月总支出，别为凑首付把现金花光——一次裁员、账单或坏运气就可能让现金流断裂。</li>
+      <li><b>买“会下蛋”的资产：</b>优先挑「月现金流 ÷ 首付」高的机会；房子涨多少、股票涨多少，不如下个月能收多少钱。</li>
+      <li><b>杠杆只用在对的地方：</b>借之前先算月供和利息；新增收入盖不住新增支出，就别借。别为了面子借钱消费。</li>
+      <li><b>守纪律，让时间帮你：</b>少一次剁手，多一笔租金；不追高、不梭哈。先活下来，再复利——慢就是快。</li>
+    </ol>
+    <p class="fgFoot">财富不是赚了多少，而是留下了多少、它每月为你工作多少、能撑你多久。</p>
+  </section>`;
+}
+function realityNoteHTML(){
+  return `<section class="realityNote" aria-label="赢了：现实比游戏复杂">
+    <h4>赢了！现实比游戏复杂得多，但思想是一样的</h4>
+    <p class="rnLead">游戏把变量简化成了固定数字。现实里变量更多、更不确定，但底层逻辑相通：</p>
+    <ul>
+      <li><b>收入：</b>游戏里工资和支出固定；现实可能降薪、失业、通胀、社保上涨和意外账单。所以应急金永远有用。</li>
+      <li><b>资产：</b>房子不是随时按牌面价卖掉——中介费、税、维修、空置、租客违约都得算；账面涨价不等于到手现金流。</li>
+      <li><b>借贷：</b>现实要看征信、审批、浮动利率和合同条款；同样的杠杆，能放大收益也能放大亏损。</li>
+      <li><b>市场：</b>股价不会按“回合”平稳漂移；黑天鹅、流动性、情绪和消息差都可能发生。别把一次好运当能力。</li>
+      <li><b>运气与信息：</b>家庭起点、健康、行业周期、信息差都真实存在，也没有统一的“机会牌堆”。学规律，不赌运气。</li>
+      <li><b>情绪与时间：</b>现实没有“再来一局”，但有几十年的复利和无数次小选择。难的是在贪婪和恐惧中守住纪律。</li>
+    </ul>
+    <p class="rnFoot">思想是一样的：<b>现金流 &gt; 面子，安全垫先于收益，让资产为你工作，控制杠杆，长期复利，持续学习。</b>游戏胜利不是现实投资建议；税、合同、投资请咨询专业人士。</p>
+  </section>`;
+}
 function gameOverModal(){
   const st = U.st;
   const score = q => (q.status === "won" ? 4 : q.status === "fast" ? 3 : q.status === "play" ? 2 : 1) * 1e12
@@ -2915,6 +3075,8 @@ function gameOverModal(){
     const s = q.status === "won" ? "达成梦想" : q.status === "fast" ? "快车道" : q.status === "lost" ? "破产" : "鼠道";
     return `<tr><td class="rk num">${i + 1}</td><td class="nm" style="color:${q.color}">${esc(q.name)}</td><td class="m">${s}</td><td class="num">${money(q.cash)}</td><td class="num">${money(passive)}</td></tr>`;
   }).join("");
+  const humanWon = st.players.some(q => !q.ai && q.status === "won");
+  const humanFailed = st.players.some(q => !q.ai) && !humanWon;
   recordResult();
   const w = st.players[st.winner];
   const overTitle = st.winReason === "none" ? "全员破产，本局没有赢家" : !w || w.status !== "won" ? "牌局结束"
@@ -2924,8 +3086,39 @@ function gameOverModal(){
     : (w.dream ? "「" + w.dream.name + "」达成！" : "现金流自由达成！");
   showModal(overTitle,
     `<p class="desc" style="margin-bottom:10px">历时 ${st.round} 轮。 被动收入、现金流与运气，共同写下了这个结局。</p>`
-    + '<div class="rankWrap"><table class="rankTable"><thead><tr><th class="rk">#</th><th>玩家</th><th>状态</th><th class="num">现金</th><th class="num">被动 / 月</th></tr></thead><tbody>' + rows + '</tbody></table></div>',
+    + '<div class="rankWrap"><table class="rankTable"><thead><tr><th class="rk">#</th><th>玩家</th><th>状态</th><th class="num">现金</th><th class="num">被动 / 月</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+    + (humanFailed ? failGuideHTML() : (humanWon ? realityNoteHTML() : "")),
     [{t:"再来一局（同配置）", act:"restart", primary:true}, {t:"返回主页", act:"home"}], false);
+}
+function fastIntroHTML(info){
+  const gap = Math.max(0, info.passive - info.expenses);
+  const need = Math.max(0, info.ftTarget - info.ftIncome);
+  return `<div class="fastIntro">
+    <p class="fiLead">恭喜！你的<b>被动收入</b>已经达到并超过<b>总支出</b>。</p>
+    <div class="fiEq">
+      <div class="fiFig fiP"><span>被动收入 / 月</span><b>${money(info.passive)}</b></div>
+      <div class="fiSign">≥</div>
+      <div class="fiFig"><span>总支出 / 月</span><b>${money(info.expenses)}</b></div>
+    </div>
+    <p class="fiWhy">每月<b>自由现金流 ${money(gap)}</b>。就算从明天起不再上班，房租、生意、股息等收入也能覆盖生活开销——你的钱开始替你工作了。所以，你跳出了「老鼠赛跑」，进入下一阶段：<b>快车道</b>。</p>
+    <div class="fiWhat">
+      <h4>快车道意味着什么？</h4>
+      <ul>
+        <li><b>不再靠工资绕圈：</b>你的资产交给家族办公室整体打包，换成一次性现金和一份新的「现金流日收入」。</li>
+        <li><b>换了计分板：</b>起跳后你的「现金流日收入」是 <b>${money(info.ftIncome)}/月</b>，目标 <b>${money(info.ftTarget)}/月</b>——再涨 ${money(need)} 就赢；也可以走到「梦想」格、付清梦想全价，同样直接获胜。</li>
+        <li><b>新的机会与风险：</b>快车道有更大的生意、机会和风险。继续买能生现金流的资产，同时守住现金，别让意外中断你。</li>
+      </ul>
+    </div>
+    <p class="fiAfter">进入快车道，一次性现金结算 <b>+${money(info.cashBonus)}</b>。从「被动收入 ≥ 总支出」到「现金流日收入达标 / 实现梦想」——目标换了，财富逻辑没变：<b>让资产持续为你工作。</b></p>
+  </div>`;
+}
+function maybeFastIntro(){
+  if (!U.st) return;
+  const p = U.st.players.find(q => !q.ai && q._fastIntro);
+  if (!p) return;
+  const info = p._fastIntro;
+  delete p._fastIntro;
+  showModal("进入快车道！", fastIntroHTML(info), [{t:"进入快车道", act:"closeM", primary:true}], true);
 }
 function sellStockModal(sym){
   const p = cur(), h = p.stocks[sym], price = U.st.market[sym];
@@ -3015,14 +3208,16 @@ async function handleAct(act, arg){
       const card = st.pending.card;
       const maxN = Math.max(0, Math.floor(p.cash / card.price));
       const n = Math.max(1, Math.min(U.shareN, maxN));
+      const cfBefore = cashflowMeter(p);
       AI.exec(st, {type:"buyShares", n});
-      U.shareN = 1; sfx.coin();
+      U.shareN = 1; cashflowDecisionSfx(p, cfBefore);
       saveGame(); renderAll();
       return;
     }
     case "buyCard":
       if (humanTurn && st.pending && st.pending.kind === "card" && st.pending.card.kind !== "market" && st.pending.card.kind !== "div" && st.pending.card.kind !== "stock"){
-        if (AI.exec(st, {type:"buyCard"})) sfx.good();
+        const cfBefore = cashflowMeter(p);
+        if (AI.exec(st, {type:"buyCard"})) cashflowDecisionSfx(p, cfBefore);
         saveGame(); renderAll();
       }
       return;
@@ -3055,8 +3250,9 @@ async function handleAct(act, arg){
       return;
     case "ftBuy":
       if (humanTurn && st.pending && st.pending.kind === "ftBiz"){
+        const cfBefore = cashflowMeter(p);
         AI.exec(st, {type:"ftBuy"});
-        sfx.coin(); saveGame(); renderAll();
+        cashflowDecisionSfx(p, cfBefore); sfx.coin(); saveGame(); renderAll();
       }
       return;
     case "gamble":
@@ -3112,39 +3308,52 @@ async function handleAct(act, arg){
     }
     case "transferAccept": {
       const buyer = st.players[+arg];
+      const cfBefore = buyer ? cashflowMeter(buyer) : 0;
       if (buyer && st.pending && st.pending.kind === "card" && E.transferOpportunity(st, buyer.i, E.transferFee(st.pending.card))){
-        hideModal(); sfx.good(); saveGame(); renderAll();
+        hideModal(); cashflowDecisionSfx(buyer, cfBefore); saveGame(); renderAll();
       }
       return;
     }
     case "peerLoanOpen": if (canOperate() && p.status === "play" && st.rules.peerLoan) peerLoanModal(); return;
     case "peerDo": {
       const sel = $("#peerBorrower"), inp = $("#peerAmt");
+      const cfBefore = cashflowMeter(p);
       if (sel && inp && E.peerLend(st, +sel.value, +inp.value)){
-        sfx.coin(); hideModal(); saveGame(); renderAll();
+        cashflowDecisionSfx(p, cfBefore); sfx.coin(); hideModal(); saveGame(); renderAll();
       }
       return;
     }
     case "peerRepay": {
       const d = (p.peerDebts || [])[+arg];
-      if (d && canOperate()) E.peerRepay(st, +arg, Math.min(d.bal, p.cash));
+      if (d && canOperate()){
+        const cfBefore = cashflowMeter(p);
+        E.peerRepay(st, +arg, Math.min(d.bal, p.cash));
+        cashflowDecisionSfx(p, cfBefore);
+      }
       saveGame(); renderAll();
       return;
     }
     case "peerCollect": {
       const [bi, di] = String(arg).split(":").map(Number);
-      if (canOperate() && E.peerCollect(st, bi, di)){ sfx.coin(); saveGame(); renderAll(); }
+      if (canOperate()){
+        const cfBefore = cashflowMeter(p);
+        if (E.peerCollect(st, bi, di)){ cashflowDecisionSfx(p, cfBefore); saveGame(); renderAll(); }
+      }
       return;
     }
     case "repayDebt": if (canOperate()) repayDebtModal(arg); return;
     case "repayDebtDo": {
-      if (canOperate() && E.repayCareerDebt(st, arg)){ sfx.coin(); hideModal(); saveGame(); renderAll(); }
+      if (canOperate()){
+        const cfBefore = cashflowMeter(p);
+        if (E.repayCareerDebt(st, arg)){ cashflowDecisionSfx(p, cfBefore); sfx.coin(); hideModal(); saveGame(); renderAll(); }
+      }
       return;
     }
     case "loanOpen": if (canOperate() && p.status === "play") loanModal(); return;
     case "loanDo": {
       const v = +($("#loanRange") || {}).value || 0;
-      if (v > 0 && E.takeLoan(st, v)) sfx.coin();
+      const cfBefore = cashflowMeter(p);
+      if (v > 0 && E.takeLoan(st, v)) cashflowDecisionSfx(p, cfBefore);
       hideModal(); saveGame(); renderAll();
       return;
     }
@@ -3155,8 +3364,8 @@ async function handleAct(act, arg){
       const l = p.loans[+idx];
       if (l){
         const amt = mode === "full" ? l.bal : Math.ceil(l.bal / 2);
-        E.repayLoan(st, +idx, amt);
-        sfx.coin();
+        const cfBefore = cashflowMeter(p);
+        if (E.repayLoan(st, +idx, amt)){ cashflowDecisionSfx(p, cfBefore); sfx.coin(); }
       }
       hideModal(); saveGame(); renderAll();
       return;
@@ -3164,19 +3373,29 @@ async function handleAct(act, arg){
     case "sellStock": if (canOperate() && p.stocks[arg]) sellStockModal(arg); return;
     case "sellStockHalf": {
       const h = p.stocks[arg];
-      if (h && canOperate()) E.sellStock(st, arg, Math.max(1, Math.ceil(h.shares / 2)));
+      if (h && canOperate()){
+        const cfBefore = cashflowMeter(p);
+        E.sellStock(st, arg, Math.max(1, Math.ceil(h.shares / 2)));
+        cashflowDecisionSfx(p, cfBefore);
+      }
       saveGame(); renderAll();
       return;
     }
     case "sellStockDo": {
       const h = p.stocks[arg];
-      if (h) E.sellStock(st, arg, h.shares);
+      if (h){
+        const cfBefore = cashflowMeter(p);
+        E.sellStock(st, arg, h.shares);
+        cashflowDecisionSfx(p, cfBefore);
+      }
       hideModal(); saveGame(); renderAll();
       return;
     }
     case "sellProp": if (canOperate()) sellPropModal(arg); return;
     case "sellPropDo": {
+      const cfBefore = cashflowMeter(p);
       E.sellProp(st, arg);
+      cashflowDecisionSfx(p, cfBefore);
       hideModal(); saveGame(); renderAll();
       return;
     }
@@ -3188,7 +3407,7 @@ function saveGame(){
   if (!U.st) return;
   try {
     // _st 是 player→整局的循环引用（E.bind 挂的），序列化时剔除；否则 stringify 必抛错，存档被下方 catch 静默吞掉
-    const copy = JSON.parse(JSON.stringify(U.st, (k, v) => k === "_st" ? undefined : v));
+    const copy = JSON.parse(JSON.stringify(U.st, (k, v) => (k === "_st" || k === "_fastIntro") ? undefined : v));
     ["_needMove", "_needResolve", "_aiRepay", "_post", "_lastRoll"].forEach(k => delete copy[k]);
     localStorage.setItem(SAVE_KEY, JSON.stringify(copy));
   } catch (e) { /* 隐私模式等场景忽略 */ }
@@ -3257,6 +3476,8 @@ document.addEventListener("click", async e => {
 });
 $("#drawer").addEventListener("click", e => { if (e.target.id === "drawer") $("#drawer").classList.remove("show"); });
 $("#mClose").addEventListener("click", hideModal);
+$("#mBody").addEventListener("scroll", syncModalScrollHint, {passive:true});
+window.addEventListener("resize", () => { if ($("#modalRoot").classList.contains("show")) syncModalScrollHint(); });
 $$("#financeBox .tabbar button").forEach(b => b.addEventListener("click", () => handleAct("tab", b.dataset.tab)));
 $$("#drawerBox .tabbar button").forEach(b => b.addEventListener("click", () => handleAct("tab", b.dataset.tab)));
 $("#btnStart").addEventListener("click", startGame);
